@@ -1,0 +1,267 @@
+.about-hero {
+	position: relative;
+	min-height: 100vh;
+	overflow: hidden;
+	background: #080705;
+	isolation: isolate;
+}
+
+.about-hero__background {
+	position: absolute;
+	inset: 0;
+	z-index: -4;
+}
+
+.about-hero__background img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	transform: scale(1.01);
+}
+
+/* Lớp phủ tối để chữ dễ đọc */
+.about-hero__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: -3;
+	background:
+		linear-gradient(
+			90deg,
+			rgba(3, 3, 3, 0.94) 0%,
+			rgba(3, 3, 3, 0.79) 38%,
+			rgba(3, 3, 3, 0.38) 68%,
+			rgba(3, 3, 3, 0.12) 100%
+		),
+		linear-gradient(
+			180deg,
+			rgba(0, 0, 0, 0.18) 0%,
+			rgba(0, 0, 0, 0.08) 48%,
+			rgba(0, 0, 0, 0.62) 100%
+		);
+}
+
+/* Ánh sáng vàng nhẹ phía bên phải */
+.about-hero__light {
+	position: absolute;
+	top: 0;
+	right: -8%;
+	z-index: -2;
+	width: 58%;
+	height: 100%;
+	pointer-events: none;
+	background: radial-gradient(
+		circle at 72% 38%,
+		rgba(214, 187, 124, 0.2) 0%,
+		rgba(185, 151, 85, 0.08) 30%,
+		transparent 68%
+	);
+	filter: blur(18px);
+}
+
+.about-hero__container {
+	display: flex;
+	align-items: center;
+	min-height: 100vh;
+	padding-top: 120px;
+	padding-bottom: 70px;
+}
+
+.about-hero__content {
+	position: relative;
+	width: min(620px, 100%);
+	padding: 46px 50px;
+	border: 1px solid rgba(227, 201, 131, 0.16);
+	border-radius: 34px;
+	background: linear-gradient(
+		135deg,
+		rgba(35, 34, 31, 0.72),
+		rgba(17, 17, 15, 0.48)
+	);
+	box-shadow:
+		0 28px 80px rgba(0, 0, 0, 0.35),
+		inset 0 1px 0 rgba(255, 255, 255, 0.07);
+	backdrop-filter: blur(13px);
+	-webkit-backdrop-filter: blur(13px);
+}
+
+.about-hero__content::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 56px;
+	width: 120px;
+	height: 2px;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		#e3c983,
+		transparent
+	);
+}
+
+.about-hero__eyebrow {
+	margin: 0 0 13px;
+	color: #e3c983;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+}
+
+.about-hero__title {
+	margin: 0 0 23px;
+	color: #ffffff;
+	font-size: clamp(36px, 4.2vw, 62px);
+	font-weight: 600;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+}
+
+.about-hero__title span {
+	display: block;
+	color: #e3c983;
+}
+
+.about-hero__description {
+	max-width: 510px;
+}
+
+.about-hero__description p {
+	margin: 0 0 14px;
+	color: rgba(255, 255, 255, 0.76);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.75;
+}
+
+.about-hero__description p:last-child {
+	margin-bottom: 0;
+}
+
+.about-hero__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 154px;
+	min-height: 48px;
+	margin-top: 28px;
+	padding: 12px 26px;
+	border: 1px solid #e3c983;
+	border-radius: 6px;
+	background: #e3c983;
+	color: #18140c;
+	font-size: 13px;
+	font-weight: 700;
+	text-decoration: none;
+	transition:
+		transform 0.3s ease,
+		background-color 0.3s ease,
+		color 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+.about-hero__button:hover {
+	transform: translateY(-3px);
+	background: transparent;
+	color: #e3c983;
+	box-shadow: 0 12px 32px rgba(227, 201, 131, 0.16);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+	.about-hero__background img {
+		object-position: 62% center;
+	}
+
+	.about-hero__container {
+		padding-top: 110px;
+	}
+
+	.about-hero__content {
+		width: min(570px, 68%);
+		padding: 40px;
+	}
+}
+
+@media (max-width: 768px) {
+	.about-hero {
+		min-height: auto;
+	}
+
+	.about-hero__background img {
+		object-position: 66% center;
+	}
+
+	.about-hero__overlay {
+		background:
+			linear-gradient(
+				180deg,
+				rgba(4, 4, 4, 0.32) 0%,
+				rgba(4, 4, 4, 0.62) 35%,
+				rgba(4, 4, 4, 0.96) 100%
+			),
+			linear-gradient(
+				90deg,
+				rgba(0, 0, 0, 0.68) 0%,
+				rgba(0, 0, 0, 0.22) 100%
+			);
+	}
+
+	.about-hero__container {
+		align-items: flex-end;
+		min-height: 760px;
+		padding-top: 110px;
+		padding-bottom: 45px;
+	}
+
+	.about-hero__content {
+		width: 100%;
+		padding: 32px 26px;
+		border-radius: 25px;
+	}
+
+	.about-hero__title {
+		font-size: clamp(34px, 10vw, 48px);
+	}
+
+	.about-hero__description p {
+		font-size: 13px;
+		line-height: 1.7;
+	}
+}
+
+@media (max-width: 480px) {
+	.about-hero__container {
+		min-height: 720px;
+		padding-top: 100px;
+		padding-bottom: 24px;
+	}
+
+	.about-hero__content {
+		padding: 27px 20px;
+		border-radius: 20px;
+	}
+
+	.about-hero__content::before {
+		left: 28px;
+		width: 85px;
+	}
+
+	.about-hero__eyebrow {
+		font-size: 9px;
+	}
+
+	.about-hero__title {
+		margin-bottom: 18px;
+		font-size: 34px;
+	}
+
+	.about-hero__button {
+		width: 100%;
+		margin-top: 22px;
+	}
+}

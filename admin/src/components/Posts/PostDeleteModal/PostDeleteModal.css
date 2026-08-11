@@ -1,0 +1,89 @@
+.post-delete-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 120;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	padding: 18px;
+
+	background: rgb(0 0 0 / 52%);
+}
+
+.post-delete-modal {
+	width: 100%;
+	max-width: 420px;
+
+	border-radius: 14px;
+
+	background: #ffffff;
+
+	padding: 26px;
+
+	box-shadow:
+		0 24px 70px rgb(0 0 0 / 22%);
+}
+
+.post-delete-modal > p {
+	margin: 0 0 7px;
+
+	color: #c14343;
+
+	font-size: 9px;
+	font-weight: 800;
+	letter-spacing: 1.4px;
+	text-transform: uppercase;
+}
+
+.post-delete-modal h2 {
+	margin: 0;
+
+	color: #222222;
+
+	font-size: 20px;
+}
+
+.post-delete-modal > span {
+	display: block;
+
+	margin-top: 10px;
+
+	color: #858585;
+
+	font-size: 11px;
+	line-height: 1.6;
+}
+
+.post-delete-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+
+	margin-top: 26px;
+}
+
+.post-delete-actions button {
+	height: 40px;
+
+	border-radius: 8px;
+
+	padding: 0 17px;
+
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.post-delete-actions button:first-child {
+	border: 1px solid #dedbd3;
+
+	background: #ffffff;
+}
+
+.post-delete-actions button:last-child {
+	border: 0;
+
+	background: #b42318;
+	color: #ffffff;
+}

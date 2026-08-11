@@ -1,0 +1,66 @@
+.category-delete-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 110;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgb(0 0 0 / 50%);
+}
+
+.category-delete-modal {
+	width: 100%;
+	max-width: 420px;
+	border-radius: 14px;
+	background: #ffffff;
+	padding: 26px;
+}
+
+.category-delete-modal > p {
+	margin: 0 0 7px;
+	color: #c04444;
+	font-size: 9px;
+	font-weight: 800;
+	letter-spacing: 1.4px;
+	text-transform: uppercase;
+}
+
+.category-delete-modal h2 {
+	margin: 0;
+	font-size: 20px;
+}
+
+.category-delete-modal > span {
+	display: block;
+	margin-top: 10px;
+	color: #858585;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.category-delete-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 26px;
+}
+
+.category-delete-actions button {
+	height: 40px;
+	border-radius: 8px;
+	padding: 0 17px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.category-delete-actions button:first-child {
+	border: 1px solid #dedbd3;
+	background: #ffffff;
+}
+
+.category-delete-actions button:last-child {
+	border: 0;
+	background: #b42318;
+	color: #ffffff;
+}

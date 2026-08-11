@@ -1,0 +1,9 @@
+.about-page {
+	min-height: 100vh;
+	background: #080705;
+	color: #ffffff;
+}
+
+.about-page main {
+	width: 100%;
+}

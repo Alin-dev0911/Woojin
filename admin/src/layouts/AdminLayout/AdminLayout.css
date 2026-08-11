@@ -1,0 +1,29 @@
+.admin-layout {
+	min-height: 100vh;
+	background: #f7f5f0;
+}
+
+.admin-layout__main {
+	min-height: 100vh;
+	margin-left: 260px;
+}
+
+.admin-layout__content {
+	padding: 32px 34px;
+}
+
+@media (max-width: 1024px) {
+	.admin-layout__main {
+		margin-left: 0;
+	}
+
+	.admin-layout__content {
+		padding: 26px 20px;
+	}
+}
+
+@media (max-width: 600px) {
+	.admin-layout__content {
+		padding: 20px 14px;
+	}
+}

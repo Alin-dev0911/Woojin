@@ -1,0 +1,270 @@
+.who-we-are {
+	position: relative;
+	padding: 100px 0;
+	overflow: hidden;
+	background: #f7f5f0;
+}
+
+.who-we-are__container {
+	width: min(1180px, calc(100% - 48px));
+	margin-inline: auto;
+}
+
+.who-we-are__top {
+	display: grid;
+	grid-template-columns: 0.95fr 1.05fr;
+	align-items: center;
+	gap: 90px;
+}
+
+.who-we-are__visual {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* .who-we-are__image-wrapper {
+	position: relative;
+	width: min(100%, 520px);
+	aspect-ratio: 1 / 1.08;
+	overflow: hidden;
+	border-radius: 50% 50% 48% 48% / 47% 47% 53% 53%;
+	box-shadow:
+		-22px 26px 50px rgba(36, 61, 73, 0.15),
+		0 8px 24px rgba(36, 61, 73, 0.1);
+} */
+
+.who-we-are__image-wrapper::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.02) 0%,
+		rgba(0, 0, 0, 0.08) 100%
+	);
+	pointer-events: none;
+}
+
+.who-we-are__image-wrapper img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+.who-we-are__content {
+	width: 100%;
+	max-width: 580px;
+}
+
+
+.who-we-are__eyebrow {
+	margin: 0 0 15px;
+	color: #c6a14f;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.who-we-are__title {
+	margin: 0 0 35px;
+	color: #090909;
+	font-size: clamp(42px, 4.5vw, 68px);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.045em;
+}
+
+.who-we-are__description {
+	max-width: 590px;
+}
+
+.who-we-are__description p {
+	margin: 0 0 28px;
+	color: #737373;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.9;
+}
+
+.who-we-are__description p:last-child {
+	margin-bottom: 0;
+}
+
+/* =========================
+   INFORMATION CARDS
+========================= */
+
+.who-we-are__cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	width: 100%;
+	margin: 70px auto 0;
+	overflow: hidden;
+	border: 1px solid rgba(198, 161, 79, 0.55);
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.32);
+}
+
+.who-we-are__card {
+	min-height: 215px;
+	padding: 28px 30px;
+}
+
+.who-we-are__card + .who-we-are__card {
+	border-left: 1px solid rgba(198, 161, 79, 0.42);
+}
+
+.who-we-are__card h3 {
+	margin: 0 0 18px;
+	color: #c6a14f;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.2;
+	text-align: center;
+	letter-spacing: 0.03em;
+}
+
+.who-we-are__card p {
+	margin: 0;
+	color: #2f2f2f;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.28;
+}
+
+.who-we-are__card--core ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.who-we-are__card--core li {
+	color: #2f2f2f;
+	font-size: 13px;
+	line-height: 1.28;
+}
+
+.who-we-are__card--core strong {
+	color: #171717;
+	font-weight: 700;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+	.who-we-are {
+		padding: 90px 0;
+	}
+
+	.who-we-are__top {
+		gap: 60px;
+	}
+
+	.who-we-are__image-wrapper {
+		width: min(100%, 440px);
+	}
+
+	.who-we-are__cards {
+		margin-top: 65px;
+	}
+
+	.who-we-are__card {
+		padding: 26px 26px 28px;
+	}
+}
+
+@media (max-width: 900px) {
+	.who-we-are__top {
+		grid-template-columns: 1fr;
+		gap: 55px;
+	}
+
+	.who-we-are__visual {
+		justify-content: flex-start;
+	}
+
+	.who-we-are__image-wrapper {
+		width: min(80%, 520px);
+	}
+
+	.who-we-are__content {
+		max-width: 100%;
+		padding-right: 0;
+	}
+
+	.who-we-are__cards {
+		grid-template-columns: 1fr;
+	}
+
+	.who-we-are__card + .who-we-are__card {
+		border-top: 1px solid rgba(198, 161, 79, 0.45);
+		border-left: 0;
+	}
+
+	.who-we-are__card {
+		min-height: auto;
+	}
+}
+
+@media (max-width: 768px) {
+	.who-we-are {
+		padding: 75px 0;
+	}
+
+	.who-we-are__top {
+		gap: 45px;
+	}
+
+	.who-we-are__image-wrapper {
+		width: min(100%, 450px);
+	}
+
+	.who-we-are__title {
+		margin-bottom: 26px;
+		font-size: 43px;
+	}
+
+	.who-we-are__description p {
+		margin-bottom: 22px;
+		font-size: 14px;
+		line-height: 1.75;
+	}
+
+	.who-we-are__cards {
+		margin-top: 50px;
+	}
+}
+
+@media (max-width: 480px) {
+	.who-we-are {
+		padding: 60px 0;
+	}
+
+	.who-we-are__eyebrow {
+		margin-bottom: 11px;
+		font-size: 11px;
+	}
+
+	.who-we-are__title {
+		font-size: 36px;
+	}
+
+	.who-we-are__card {
+		padding: 24px 21px 26px;
+	}
+
+	.who-we-are__card h3 {
+		margin-bottom: 15px;
+	}
+
+	.who-we-are__card p,
+	.who-we-are__card--core li {
+		font-size: 12px;
+		line-height: 1.4;
+	}
+}

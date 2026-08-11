@@ -1,0 +1,130 @@
+.visit-office {
+	width: 100%;
+	padding: 90px 24px 110px;
+	background: #f7f5f0;
+	box-sizing: border-box;
+}
+
+.visit-office__container {
+	width: 100%;
+	max-width: 1180px;
+	margin: 0 auto;
+	border-top: 1px solid #dedbd4;
+	padding-top: 80px;
+}
+
+.visit-office__heading {
+	max-width: 760px;
+	margin-bottom: 42px;
+}
+
+.visit-office__heading h2 {
+	margin: 0 0 14px;
+	font-size: 42px;
+	font-weight: 700;
+	line-height: 1.15;
+	color: #111111;
+}
+
+.visit-office__heading p {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.8;
+	color: #686868;
+}
+
+.visit-office__map {
+	position: relative;
+	height: 520px;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.visit-office__map iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.office-card {
+	position: absolute;
+	top: 24px;
+	left: 24px;
+
+	width: 320px;
+	padding: 20px;
+
+	background: rgba(77, 77, 77, 0.95);
+	border-radius: 12px;
+	box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.office-card h4 {
+	margin-bottom: 10px;
+	font-size: 22px;
+	font-weight: 700;
+    color: #e3c983;
+}
+
+.office-card p {
+	font-size: 14px;
+	line-height: 1.7;
+	color: #ffffff;
+	margin-bottom: 16px;
+}
+
+.office-card a {
+	color: #e3c983;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+	.visit-office {
+		padding: 80px 32px 90px;
+	}
+
+	.visit-office__heading h2 {
+		font-size: 38px;
+	}
+
+	.visit-office__map {
+		height: 440px;
+	}
+}
+
+@media (max-width: 768px) {
+	.visit-office {
+		padding: 70px 24px 80px;
+	}
+
+	.visit-office__heading {
+		margin-bottom: 30px;
+	}
+
+	.visit-office__heading h2 {
+		font-size: 34px;
+	}
+
+	.visit-office__heading p {
+		font-size: 14px;
+	}
+
+	.visit-office__map {
+		height: 380px;
+	}
+}
+
+@media (max-width: 480px) {
+	.visit-office {
+		padding: 60px 16px 70px;
+	}
+
+	.visit-office__heading h2 {
+		font-size: 30px;
+	}
+
+	.visit-office__map {
+		height: 320px;
+	}
+}

@@ -1,0 +1,57 @@
+.btn-gold {
+  background: linear-gradient(90deg, #D2B984 0%, #FFFFFF 100%);
+}
+.hero__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 158px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all .35s ease;
+    cursor: pointer;
+}
+
+
+.hero__button--outline {
+    border: 1px solid #c6a14f;
+    color: #fff;
+    background: transparent;
+}
+
+.hero__button--outline:hover {
+    transform: translateY(-3px);
+    background: #c6a14f;
+    color: #111;
+    box-shadow: 0 10px 25px rgba(198,161,79,.35);
+}
+
+/* Nút Book */
+.hero__button--light{
+    position: relative;
+    overflow: hidden;
+}
+
+.hero__button--light::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.55),
+        transparent
+    );
+    transform:skewX(-25deg);
+    transition:left .7s ease;
+}
+
+.hero__button--light:hover::before{
+    left:140%;
+}

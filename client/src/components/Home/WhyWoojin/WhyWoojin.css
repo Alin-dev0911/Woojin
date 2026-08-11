@@ -1,0 +1,212 @@
+.why-woojin {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	background: #f7f5f0;
+}
+
+.why-woojin-container {
+	width: min(100%, 1280px);
+	margin: 0 auto;
+	padding: 100px 32px 70px;
+}
+
+.why-woojin-top {
+	align-items: center;
+	gap: 70px;
+}
+
+.why-woojin-content {
+	max-width: 560px;
+}
+
+.why-woojin-eyebrow {
+	margin: 0 0 52px;
+	color: #d0ae68;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.why-woojin-title {
+	margin: 0;
+	color: #111111;
+	font-size: clamp(42px, 4.5vw, 68px);
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -0.035em;
+	text-transform: uppercase;
+}
+
+.why-woojin-title span {
+	color: #d0ae68;
+}
+
+.why-woojin-description {
+	max-width: 520px;
+	margin: 52px 0 0;
+	color: #191919;
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1.45;
+}
+
+/* =========================
+   IMAGE
+========================= */
+
+.why-woojin-image-wrap {
+	position: relative;
+	width: 100%;
+	height: 480px;
+	overflow: hidden;
+	border-radius: 70px 0 0 70px;
+}
+
+.why-woojin-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	transition: transform 0.8s ease;
+}
+
+.why-woojin-image-wrap:hover .why-woojin-image {
+	transform: scale(1.035);
+}
+
+.why-woojin-image-blur {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: -1px;
+	z-index: 2;
+	width: 110px;
+
+	filter: blur(7px);
+	pointer-events: none;
+}
+
+/* =========================
+   STRENGTHS
+========================= */
+
+.why-woojin-strengths {
+	position: relative;
+	background:
+		linear-gradient(
+			90deg,
+			rgba(248, 239, 222, 0.92),
+			rgba(255, 252, 246, 0.98)
+		),
+		url("/assets/images/why-woojin-pattern.png");
+	background-position: center;
+	background-size: cover;
+}
+
+.why-woojin-strengths-container {
+	width: min(100%, 1280px);
+	margin: 0 auto;
+	padding: 52px 32px;
+}
+
+.why-strength-card {
+	position: relative;
+	min-height: 180px;
+	padding: 10px 42px;
+	border-left: 1px solid rgba(196, 158, 87, 0.72);
+}
+
+.why-strength-number {
+	display: block;
+	margin-bottom: 14px;
+	color: #111111;
+	font-size: 48px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.04em;
+}
+
+.why-strength-card h3 {
+	margin: 0 0 12px;
+	color: #151515;
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+.why-strength-card p {
+	max-width: 290px;
+	margin: 0;
+	color: #3f3f3f;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+@media (max-width: 1023px) {
+	.why-woojin-container {
+		padding-top: 80px;
+		padding-bottom: 60px;
+	}
+
+	.why-woojin-top {
+		gap: 46px;
+	}
+
+	.why-woojin-eyebrow {
+		margin-bottom: 30px;
+	}
+
+	.why-woojin-description {
+		margin-top: 32px;
+	}
+
+	.why-woojin-image-wrap {
+		height: 420px;
+		border-radius: 44px 0 0 44px;
+	}
+}
+
+@media (max-width: 767px) {
+	.why-woojin-container {
+		padding: 64px 20px 48px;
+	}
+
+	.why-woojin-title {
+		font-size: 38px;
+	}
+
+	.why-woojin-description {
+		font-size: 16px;
+	}
+
+	.why-woojin-image-wrap {
+		height: 320px;
+		border-radius: 28px;
+	}
+
+	.why-woojin-image-blur {
+		display: none;
+	}
+
+	.why-woojin-strengths-container {
+		padding: 36px 20px;
+	}
+
+	.why-strength-card {
+		min-height: auto;
+		padding: 30px 22px;
+		border-left: 0;
+		border-top: 1px solid rgba(196, 158, 87, 0.5);
+	}
+
+	.why-strength-card:first-child {
+		border-top: 0;
+	}
+
+	.why-strength-number {
+		font-size: 40px;
+	}
+}

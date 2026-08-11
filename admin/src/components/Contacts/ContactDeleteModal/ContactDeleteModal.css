@@ -1,0 +1,157 @@
+.contact-delete-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.contact-delete-modal {
+	width: min(460px, 100%);
+	overflow: hidden;
+	border-radius: 14px;
+	background: #ffffff;
+	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+.contact-delete-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 22px 22px 0;
+}
+
+.contact-delete-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 10px;
+	background: #fff0ed;
+	color: #c64c3d;
+}
+
+.contact-delete-close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #888888;
+	cursor: pointer;
+}
+
+.contact-delete-close:hover {
+	background: #f5f3ef;
+	color: #333333;
+}
+
+.contact-delete-content {
+	padding: 18px 22px 22px;
+}
+
+.contact-delete-content h2 {
+	margin: 0 0 10px;
+	color: #1e1e1e;
+	font-size: 21px;
+}
+
+.contact-delete-content > p {
+	margin: 0;
+	color: #777777;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.contact-delete-content strong {
+	color: #333333;
+}
+
+.contact-delete-info {
+	margin-top: 18px;
+	padding: 13px 14px;
+	border: 1px solid #e8e4dd;
+	border-radius: 9px;
+	background: #faf9f7;
+}
+
+.contact-delete-info span {
+	display: block;
+	margin-bottom: 5px;
+	color: #999999;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.contact-delete-info strong {
+	display: block;
+	overflow: hidden;
+	font-size: 13px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.contact-delete-warning {
+	margin-top: 14px !important;
+	color: #a16b63 !important;
+	font-size: 12px !important;
+}
+
+.contact-delete-error {
+	margin-top: 14px;
+	padding: 10px 12px;
+	border-radius: 7px;
+	background: #fff0ed;
+	color: #b54435;
+	font-size: 12px;
+}
+
+.contact-delete-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 9px;
+	padding: 15px 22px;
+	border-top: 1px solid #ece8e1;
+	background: #faf9f7;
+}
+
+.contact-delete-footer button {
+	min-height: 40px;
+	padding: 0 15px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.contact-delete-cancel {
+	border: 1px solid #dedad3;
+	background: #ffffff;
+	color: #555555;
+}
+
+.contact-delete-confirm {
+	border: 1px solid #bc4b3d;
+	background: #bc4b3d;
+	color: #ffffff;
+}
+
+.contact-delete-confirm:hover {
+	background: #a94134;
+}
+
+.contact-delete-footer button:disabled,
+.contact-delete-close:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
