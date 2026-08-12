@@ -60,7 +60,12 @@ const postSchema = new mongoose.Schema(
 			trim: true,
 			uppercase: true,
 		},
-
+		businessArea: {
+			type: String,
+			enum: ["GENERAL", "BEAUTY", "MEDICAL", "TRADE"],
+			default: "GENERAL",
+			index: true,
+		},
 		tags: {
 			type: [String],
 			default: [],
@@ -68,11 +73,7 @@ const postSchema = new mongoose.Schema(
 
 		status: {
 			type: String,
-			enum: [
-				"DRAFT",
-				"PUBLISHED",
-				"HIDDEN",
-			],
+			enum: ["DRAFT", "PUBLISHED", "HIDDEN"],
 			default: "DRAFT",
 			index: true,
 		},
@@ -141,6 +142,7 @@ postSchema.methods.toSafeObject = function () {
 		content: this.content,
 		thumbnail: this.thumbnail,
 		category: this.category,
+		businessArea: this.businessArea,
 		tags: this.tags,
 		status: this.status,
 		featured: this.featured,

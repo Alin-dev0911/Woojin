@@ -1,34 +1,27 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 
-import {
-	createCategoryApi,
-	updateCategoryApi,
-} from "../../../api/categoryApi.js";
+import { createCategoryApi, updateCategoryApi } from "../../../api/categoryApi.js";
 
 import "./CategoryForm.css";
 
-const createInitialForm = (category) => ({
+const createInitialForm = (category, defaultType = "") => ({
 	name: category?.name || "",
 	slug: category?.slug || "",
-	type: category?.type || "TRADE",
+
+	type: category?.type || defaultType || "BEAUTY",
+
 	description: category?.description || "",
+
 	displayOrder: category?.displayOrder ?? 0,
+
 	isActive: category?.isActive ?? true,
 });
 
-export default function CategoryForm({
-	open,
-	category,
-	onClose,
-	onSuccess,
-}) {
-	const [form, setForm] = useState(() =>
-		createInitialForm(category),
-	);
+export default function CategoryForm({ open, category, defaultType, onClose, onSuccess }) {
+	const [form, setForm] = useState(() => createInitialForm(category, defaultType));
 
-	const [loading, setLoading] =
-		useState(false);
+	const [loading, setLoading] = useState(false);
 
 	const [error, setError] = useState("");
 
@@ -37,19 +30,12 @@ export default function CategoryForm({
 	}
 
 	const handleChange = (event) => {
-		const {
-			name,
-			value,
-			type,
-			checked,
-		} = event.target;
+		const { name, value, type, checked } = event.target;
 
 		setForm((current) => ({
 			...current,
-			[name]:
-				type === "checkbox"
-					? checked
-					: value,
+
+			[name]: type === "checkbox" ? checked : value,
 		}));
 	};
 
@@ -58,20 +44,16 @@ export default function CategoryForm({
 
 		setForm((current) => ({
 			...current,
+
 			name: value,
+
 			slug: category
 				? current.slug
 				: value
 						.toLowerCase()
 						.trim()
-						.replace(
-							/[^a-z0-9]+/g,
-							"-",
-						)
-						.replace(
-							/^-|-$/g,
-							"",
-						),
+						.replace(/[^a-z0-9]+/g, "-")
+						.replace(/^-|-$/g, ""),
 		}));
 	};
 
@@ -84,28 +66,21 @@ export default function CategoryForm({
 
 			const payload = {
 				...form,
-				displayOrder: Number(
-					form.displayOrder,
-				),
+
+				displayOrder: Number(form.displayOrder),
 			};
 
 			if (category?.id) {
-				await updateCategoryApi(
-					category.id,
-					payload,
-				);
+				await updateCategoryApi(category.id, payload);
 			} else {
 				await createCategoryApi(payload);
 			}
 
 			await onSuccess?.();
+
 			onClose();
 		} catch (requestError) {
-			setError(
-				requestError.response?.data
-					?.message ||
-					"Unable to save category.",
-			);
+			setError(requestError.response?.data?.message || "Unable to save category.");
 		} finally {
 			setLoading(false);
 		}
@@ -118,25 +93,15 @@ export default function CategoryForm({
 					<div>
 						<p>Category Management</p>
 
-						<h2>
-							{category
-								? "Edit Category"
-								: "Create Category"}
-						</h2>
+						<h2>{category ? "Edit Category" : "Create Category"}</h2>
 					</div>
 
-					<button
-						type="button"
-						onClick={onClose}
-					>
+					<button type="button" onClick={onClose} aria-label="Close">
 						<X size={20} />
 					</button>
 				</div>
 
-				<form
-					onSubmit={handleSubmit}
-					className="category-form-body"
-				>
+				<form onSubmit={handleSubmit} className="category-form-body">
 					<div className="grid grid-cols-1 gap-5 md:grid-cols-2">
 						<div className="category-field">
 							<label>Name</label>
@@ -144,9 +109,8 @@ export default function CategoryForm({
 							<input
 								name="name"
 								value={form.name}
-								onChange={
-									handleNameChange
-								}
+								onChange={handleNameChange}
+								placeholder="Example: Skincare"
 								required
 							/>
 						</div>
@@ -157,9 +121,8 @@ export default function CategoryForm({
 							<input
 								name="slug"
 								value={form.slug}
-								onChange={
-									handleChange
-								}
+								onChange={handleChange}
+								placeholder="skincare"
 								required
 							/>
 						</div>
@@ -167,99 +130,54 @@ export default function CategoryForm({
 						<div className="category-field">
 							<label>Type</label>
 
-							<select
-								name="type"
-								value={form.type}
-								onChange={
-									handleChange
-								}
-							>
-								<option value="BEAUTY">
-									Beauty
-								</option>
+							<select name="type" value={form.type} onChange={handleChange} required>
+								<option value="BEAUTY">Beauty</option>
 
-								<option value="MEDICAL">
-									Medical
-								</option>
+								<option value="MEDICAL">Medical</option>
 
-								<option value="TRADE">
-									Trade
-								</option>
+								<option value="TRADE">Trade</option>
 							</select>
 						</div>
 
 						<div className="category-field">
-							<label>
-								Display order
-							</label>
+							<label>Display order</label>
 
 							<input
 								type="number"
 								name="displayOrder"
 								min="0"
-								value={
-									form.displayOrder
-								}
-								onChange={
-									handleChange
-								}
+								value={form.displayOrder}
+								onChange={handleChange}
 							/>
 						</div>
 
 						<div className="category-field md:col-span-2">
-							<label>
-								Description
-							</label>
+							<label>Description</label>
 
 							<textarea
 								name="description"
 								rows="4"
-								value={
-									form.description
-								}
-								onChange={
-									handleChange
-								}
+								value={form.description}
+								onChange={handleChange}
+								placeholder="Category description..."
 							/>
 						</div>
 
 						<label className="category-checkbox">
-							<input
-								type="checkbox"
-								name="isActive"
-								checked={
-									form.isActive
-								}
-								onChange={
-									handleChange
-								}
-							/>
-
+							<input type="checkbox" name="isActive" checked={form.isActive} onChange={handleChange} />
 							Active
 						</label>
 					</div>
 
-					{error && (
-						<div className="category-form-error">
-							{error}
-						</div>
-					)}
+					{error && <div className="category-form-error">{error}</div>}
 
 					<div className="category-form-actions">
-						<button
-							type="button"
-							onClick={onClose}
-						>
+						<button type="button" onClick={onClose} disabled={loading}>
 							Cancel
 						</button>
 
-						<button
-							type="submit"
-							disabled={loading}
-						>
-							{loading
-								? "Saving..."
-								: "Save Category"}
+						<button type="submit" disabled={loading}>
+							{loading ? "Saving..." : "Save Category"}
 						</button>
 					</div>
 				</form>

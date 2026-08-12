@@ -139,7 +139,83 @@
 .admin-sidebar-overlay {
 	display: none;
 }
+.admin-sidebar__group {
+	width: 100%;
+}
 
+.admin-sidebar__product-button {
+	width: 100%;
+	border: 0;
+	cursor: pointer;
+	text-align: left;
+}
+
+.admin-sidebar__chevron {
+	margin-left: auto;
+	transition: transform 0.2s ease;
+}
+
+.admin-sidebar__chevron--open {
+	transform: rotate(180deg);
+}
+
+.admin-sidebar__submenu {
+	max-height: 0;
+	overflow: hidden;
+	padding-left: 42px;
+	opacity: 0;
+	transition:
+		max-height 0.25s ease,
+		opacity 0.2s ease,
+		padding 0.25s ease;
+}
+
+.admin-sidebar__submenu--open {
+	max-height: 180px;
+	padding-top: 5px;
+	padding-bottom: 7px;
+	opacity: 1;
+}
+
+.admin-sidebar__submenu-link {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+
+	min-height: 34px;
+	padding: 0 10px;
+
+	border-radius: 6px;
+
+	color: #8d8d8d;
+	font-size: 12px;
+	font-weight: 500;
+
+	text-decoration: none;
+
+	transition:
+		color 0.2s ease,
+		background 0.2s ease;
+}
+
+.admin-sidebar__submenu-link:hover {
+	background: rgba(227, 201, 131, 0.07);
+	color: #d7ba6c;
+}
+
+.admin-sidebar__submenu-link--active {
+	background: rgba(227, 201, 131, 0.09);
+	color: #e3c983;
+}
+
+.admin-sidebar__submenu-dot {
+	width: 5px;
+	height: 5px;
+	flex-shrink: 0;
+
+	border-radius: 50%;
+	background: currentColor;
+}
 @media (max-width: 1024px) {
 	.admin-sidebar {
 		transform: translateX(-100%);

@@ -1,0 +1,241 @@
+.user-form-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.user-form-modal {
+	width: min(760px, 100%);
+	max-height: calc(100vh - 48px);
+	overflow: hidden;
+	border-radius: 14px;
+	background: #ffffff;
+	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+.user-form-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 22px 24px;
+	border-bottom: 1px solid #ece8e1;
+}
+
+.user-form-eyebrow {
+	display: block;
+	margin-bottom: 6px;
+	color: #a6812f;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 1.4px;
+}
+
+.user-form-header h2 {
+	margin: 0;
+	color: #1c1c1c;
+	font-size: 22px;
+}
+
+.user-form-close {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border: 1px solid #e8e4dd;
+	border-radius: 8px;
+	background: #ffffff;
+	color: #777777;
+	cursor: pointer;
+}
+
+.user-form-body {
+	max-height: calc(100vh - 210px);
+	padding: 24px;
+	overflow-y: auto;
+}
+
+.user-form-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.user-form-field label {
+	display: block;
+	margin-bottom: 7px;
+	color: #777777;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.user-form-field input {
+	width: 100%;
+	height: 44px;
+	padding: 0 13px;
+	border: 1px solid #e1ddd5;
+	border-radius: 9px;
+	outline: none;
+	background: #ffffff;
+	color: #292929;
+	font: inherit;
+}
+
+.user-form-field input:focus {
+	border-color: #b99a51;
+}
+
+.user-form-checkbox-field {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.user-form-checkbox {
+	display: flex !important;
+	align-items: center;
+	gap: 9px;
+	min-height: 44px;
+	margin: 0 !important;
+}
+
+.user-form-checkbox input {
+	width: 16px;
+	height: 16px;
+}
+
+.user-form-error {
+	margin-top: 18px;
+	padding: 11px 13px;
+	border-radius: 8px;
+	background: #fff0ed;
+	color: #b54435;
+	font-size: 12px;
+}
+
+.user-form-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 16px 24px;
+	border-top: 1px solid #ece8e1;
+}
+
+.user-form-footer button {
+	min-height: 42px;
+	padding: 0 17px;
+	border-radius: 8px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.user-form-cancel {
+	border: 1px solid #dedad3;
+	background: #ffffff;
+	color: #555555;
+}
+
+.user-form-save {
+	border: 1px solid #171717;
+	background: #171717;
+	color: #ffffff;
+}
+
+.user-form-footer button:disabled,
+.user-form-close:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+.user-permissions {
+	margin-top: 28px;
+	padding-top: 24px;
+	border-top: 1px solid #ece8e1;
+}
+
+.user-permissions-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 14px;
+}
+
+.user-permissions-heading h3 {
+	margin: 0;
+	color: #222222;
+	font-size: 16px;
+}
+
+.user-permissions-heading p {
+	margin: 5px 0 0;
+	color: #999999;
+	font-size: 12px;
+}
+
+.permission-table-wrapper {
+	overflow-x: auto;
+	border: 1px solid #e8e4dd;
+	border-radius: 10px;
+}
+
+.permission-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.permission-table th {
+	padding: 11px 12px;
+	border-bottom: 1px solid #e8e4dd;
+	background: #faf9f7;
+	color: #999999;
+	font-size: 10px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.permission-table th:first-child {
+	text-align: left;
+}
+
+.permission-table td {
+	padding: 12px;
+	border-bottom: 1px solid #efebe5;
+	color: #666666;
+	font-size: 12px;
+	text-align: center;
+}
+
+.permission-table td:first-child {
+	text-align: left;
+}
+
+.permission-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.permission-table strong {
+	color: #333333;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.permission-table input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	accent-color: #171717;
+	cursor: pointer;
+}
+@media (max-width: 768px) {
+	.user-form-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.user-form-overlay {
+		padding: 12px;
+	}
+}

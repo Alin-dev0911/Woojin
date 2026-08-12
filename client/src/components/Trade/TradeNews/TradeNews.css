@@ -1,0 +1,152 @@
+.trade-news {
+	background: #f7f5f0;
+	padding: 110px 0;
+}
+
+.trade-news__top {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 40px;
+	margin-bottom: 50px;
+}
+
+.trade-news__heading {
+	max-width: 850px;
+}
+
+.trade-news__heading > span {
+	display: inline-block;
+	margin-bottom: 14px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	color: #aa8a3f;
+}
+
+.trade-news__heading h2 {
+	margin: 0;
+	color: #151515;
+	font-weight: 600;
+	line-height: 1.15;
+}
+
+.trade-news__heading p {
+	max-width: 750px;
+	margin: 18px 0 0;
+	font-size: 15px;
+	line-height: 1.8;
+	color: #686868;
+}
+
+.trade-news__view-all {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+	padding-bottom: 4px;
+	border-bottom: 1px solid #1b1b1b;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1b1b1b;
+	transition: gap 0.25s ease;
+}
+
+.trade-news__view-all:hover {
+	gap: 12px;
+}
+
+.trade-news-card {
+	display: block;
+	background: #ffffff;
+	color: inherit;
+	overflow: hidden;
+}
+
+.trade-news-card__image {
+	height: 260px;
+	overflow: hidden;
+	background: #eceae4;
+}
+
+.trade-news-card__image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.5s ease;
+}
+
+.trade-news-card:hover .trade-news-card__image img {
+	transform: scale(1.045);
+}
+
+.trade-news-card__content {
+	padding: 25px 24px 28px;
+}
+
+.trade-news-card__meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 16px;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: #9a803d;
+}
+
+.trade-news-card__meta time {
+	color: #999;
+}
+
+.trade-news-card__content h3 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.45;
+	color: #181818;
+}
+
+.trade-news-card__content p {
+	display: -webkit-box;
+	margin: 14px 0 0;
+	overflow: hidden;
+	font-size: 14px;
+	line-height: 1.7;
+	color: #747474;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.trade-news-card__link {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin-top: 22px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #171717;
+}
+
+.trade-news__state {
+	padding: 50px 0;
+	text-align: center;
+	color: #777;
+}
+
+@media (max-width: 767px) {
+	.trade-news {
+		padding: 80px 0;
+	}
+
+	.trade-news__top {
+		align-items: flex-start;
+		flex-direction: column;
+		margin-bottom: 35px;
+	}
+
+	.trade-news-card__image {
+		height: 230px;
+	}
+}

@@ -1,0 +1,245 @@
+.trade-cta {
+	position: relative;
+
+	width: 100%;
+
+	overflow: hidden;
+
+	background:
+		radial-gradient(
+			circle at 80% 50%,
+			rgba(218, 185, 100, 0.1),
+			transparent 36%
+		),
+		#0b0b0b;
+
+	border-top: 1px solid
+		rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   CENTER CONTAINER
+========================= */
+
+.trade-cta__container {
+	position: relative;
+
+	z-index: 2;
+
+	width: 100%;
+	max-width: 1440px;
+
+	margin: 0 auto;
+
+	padding:
+		90px
+		48px;
+
+	box-sizing: border-box;
+}
+
+/* =========================
+   CONTENT LAYOUT
+========================= */
+
+.trade-cta__inner {
+	display: flex;
+
+	align-items: center;
+	justify-content: space-between;
+
+	width: 100%;
+
+	gap: 60px;
+}
+
+.trade-cta__content {
+	width: 100%;
+	max-width: 820px;
+}
+
+/* =========================
+   EYEBROW
+========================= */
+
+.trade-cta__eyebrow {
+	display: block;
+
+	margin-bottom: 16px;
+
+	color: #d8b65f;
+
+	font-size: 12px;
+	font-weight: 700;
+
+	letter-spacing: 1.8px;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.trade-cta__content h2 {
+	margin: 0;
+
+	color: #ffffff;
+
+	font-weight: 700;
+	line-height: 1.1;
+
+	letter-spacing: -1.4px;
+}
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.trade-cta__content p {
+	margin: 22px 0 0;
+
+	color: rgba(255, 255, 255, 0.62);
+
+	font-size: 15px;
+	line-height: 1.75;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.trade-cta__button {
+	display: inline-flex;
+
+	flex-shrink: 0;
+
+	align-items: center;
+	justify-content: center;
+
+	gap: 12px;
+
+	min-width: 160px;
+	min-height: 52px;
+
+	padding: 0 24px;
+
+	border-radius: 6px;
+
+	background: #e3c983;
+
+	color: #151515;
+
+	font-size: 14px;
+	font-weight: 700;
+
+	text-decoration: none;
+
+	transition:
+		transform 0.25s ease,
+		background 0.25s ease;
+}
+
+.trade-cta__button:hover {
+	transform: translateY(-2px);
+
+	background: #d3b563;
+}
+
+.trade-cta__button svg {
+	transition: transform 0.25s ease;
+}
+
+.trade-cta__button:hover svg {
+	transform: translateX(4px);
+}
+
+/* =========================
+   DECORATION
+========================= */
+
+.trade-cta::before {
+	content: "";
+
+	position: absolute;
+
+	top: -170px;
+	right: -120px;
+
+	width: 420px;
+	height: 420px;
+
+	border: 1px solid
+		rgba(216, 182, 95, 0.1);
+
+	border-radius: 50%;
+
+	pointer-events: none;
+}
+
+.trade-cta::after {
+	content: "";
+
+	position: absolute;
+
+	right: 80px;
+	bottom: -260px;
+
+	width: 500px;
+	height: 500px;
+
+	border: 1px solid
+		rgba(216, 182, 95, 0.08);
+
+	border-radius: 50%;
+
+	pointer-events: none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1023px) {
+	.trade-cta__container {
+		padding-top: 75px;
+		padding-bottom: 75px;
+	}
+
+	.trade-cta__content {
+		max-width: 700px;
+	}
+
+	.trade-cta__button {
+		min-width: 150px;
+	}
+}
+
+@media (max-width: 767px) {
+	.trade-cta__container {
+		padding-top: 65px;
+		padding-bottom: 65px;
+	}
+
+	.trade-cta__content h2 {
+		letter-spacing: -1px;
+	}
+
+	.trade-cta__content p {
+		margin-top: 18px;
+	}
+}
+
+@media (max-width: 575px) {
+	.trade-cta__container {
+		padding-top: 55px;
+		padding-bottom: 55px;
+	}
+
+	.trade-cta__button {
+		min-height: 50px;
+	}
+
+	.trade-cta::before,
+	.trade-cta::after {
+		display: none;
+	}
+}

@@ -1,0 +1,342 @@
+.beauty-popular {
+	width: 100%;
+
+	overflow: hidden;
+
+	padding: 80px 0;
+
+	background: #ffffff;
+}
+
+/* ================================
+   HEADING
+================================ */
+
+.beauty-popular__eyebrow {
+	display: block;
+
+	color: #b38a2d;
+
+	font-size: 11px;
+	font-weight: 700;
+
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+
+.beauty-popular h2 {
+	margin-bottom: 0;
+
+	color: #111111;
+}
+
+.beauty-popular__heading p,
+.beauty-popular p {
+	color: #77736c;
+}
+
+/* ================================
+   LOADING / EMPTY
+================================ */
+
+.beauty-popular__state {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 100%;
+	min-height: 220px;
+
+	color: #8b877f;
+
+	font-size: 15px;
+	text-align: center;
+}
+
+/* ================================
+   SLIDER
+================================ */
+
+.beauty-popular__slider {
+	position: relative;
+
+	max-width: 1400px;
+
+	padding: 0 24px 48px;
+
+}
+
+/* .beauty-popular__swiper {
+	width: 100%;
+} */
+
+/* .beauty-popular__swiper .swiper-wrapper {
+	align-items: stretch;
+} */
+
+.beauty-popular__slide {
+	display: flex;
+
+	height: auto;
+}
+
+/* ================================
+   CARD
+================================ */
+
+.beauty-popular-card {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+
+	width: 100%;
+	height: 100%;
+
+	overflow: hidden;
+
+	border: 1px solid #ebe6dc;
+	border-radius: 18px;
+
+	background: #ffffff;
+
+	box-shadow:
+		0 8px 24px rgba(0, 0, 0, 0.04);
+
+	transition:
+		transform 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+.beauty-popular-card:hover {
+	transform: translateY(-5px);
+
+	box-shadow:
+		0 16px 36px
+		rgba(0, 0, 0, 0.08);
+}
+
+/* ================================
+   IMAGE
+================================ */
+
+.beauty-popular-card__image {
+	position: relative;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 100%;
+	aspect-ratio: 1 / 1;
+
+	overflow: hidden;
+
+	background: #f7f7f5;
+}
+
+.beauty-popular-card__image img {
+	display: block;
+
+	width: 100%;
+	height: 100%;
+
+	object-fit: cover;
+	object-position: center;
+
+	transition: transform 0.4s ease;
+}
+
+.beauty-popular-card:hover
+	.beauty-popular-card__image img {
+	transform: scale(1.04);
+}
+
+/* ================================
+   CONTENT
+================================ */
+
+.beauty-popular-card__content {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+
+	padding: 20px 20px 24px;
+}
+
+.beauty-popular-card__content span {
+	display: block;
+
+	margin-bottom: 8px;
+
+	color: #a6812f;
+
+	font-size: 10px;
+	font-weight: 700;
+
+	letter-spacing: 1.2px;
+	text-transform: uppercase;
+}
+
+.beauty-popular-card__content h3 {
+	display: -webkit-box;
+
+	margin: 0;
+
+	overflow: hidden;
+
+	color: #161616;
+
+	font-size: 18px;
+	font-weight: 700;
+
+	line-height: 1.4;
+
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.beauty-popular-card__content p {
+	display: -webkit-box;
+
+	margin: 10px 0 0;
+
+	overflow: hidden;
+
+	color: #77736c;
+
+	font-size: 13px;
+	line-height: 1.6;
+
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+/* ================================
+   ARROWS
+================================ */
+
+.beauty-popular__prev,
+.beauty-popular__next {
+	position: absolute;
+	top: 50%;
+
+	z-index: 20;
+
+	align-items: center;
+	justify-content: center;
+
+	width: 42px;
+	height: 42px;
+
+	border: 1px solid #d7b85f;
+	border-radius: 50%;
+
+	background: #e3c983;
+	color: #111111;
+
+	cursor: pointer;
+
+	box-shadow:
+		0 6px 20px
+		rgba(0, 0, 0, 0.08);
+
+	transform: translateY(-70%);
+
+	transition:
+		background 0.25s ease,
+		transform 0.25s ease;
+}
+
+.beauty-popular__prev {
+	left: 2px;
+}
+.beauty-popular__swiper {
+	width: 100%;
+
+	padding-right: 23px;
+	padding-left: 23px;
+}
+.beauty-popular__next {
+	right: 2px;
+}
+
+.beauty-popular__prev:hover,
+.beauty-popular__next:hover {
+	background: #cdaa50;
+
+	transform:
+		translateY(-70%)
+		scale(1.08);
+}
+
+.beauty-popular__prev.swiper-button-disabled,
+.beauty-popular__next.swiper-button-disabled {
+	opacity: 0.35;
+
+	cursor: default;
+}
+
+/* ================================
+   PAGINATION
+================================ */
+
+.beauty-popular__pagination {
+	position: absolute;
+	bottom: 5px !important;
+	left: 50% !important;
+
+	z-index: 10;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: auto !important;
+
+	gap: 7px;
+
+	transform: translateX(-50%);
+}
+
+.beauty-popular__pagination
+	.swiper-pagination-bullet {
+	width: 7px;
+	height: 7px;
+
+	margin: 0 !important;
+
+	border-radius: 999px;
+
+	background: #c9c5bd;
+
+	opacity: 1;
+
+	transition:
+		width 0.25s ease,
+		background 0.25s ease;
+}
+
+.beauty-popular__pagination
+	.swiper-pagination-bullet-active {
+	width: 24px;
+
+	background: #c9a84f;
+}
+@media (max-width: 1200px) {
+	.beauty-popular__slider {
+		padding-right: 18px;
+		padding-left: 18px;
+	}
+}
+
+@media (max-width: 768px) {
+	.beauty-popular__slider {
+		padding-right: 8px;
+		padding-left: 8px;
+	}
+
+	.beauty-popular__swiper {
+		padding-right: 0;
+		padding-left: 0;
+	}
+}

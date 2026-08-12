@@ -1,15 +1,10 @@
-import {
-	Pencil,
-	Plus,
-	Search,
-	Trash2,
-} from "lucide-react";
+import { Pencil, Plus, Search, Trash2 } from "lucide-react";
+
 import { useEffect, useState } from "react";
 
-import {
-	deleteCategoryApi,
-	getCategoriesApi,
-} from "../../api/categoryApi.js";
+import { useSearchParams } from "react-router-dom";
+
+import { deleteCategoryApi, getCategoriesApi } from "../../api/categoryApi.js";
 
 import CategoryDeleteModal from "../../components/Categories/CategoryDeleteModal/CategoryDeleteModal.jsx";
 import CategoryForm from "../../components/Categories/CategoryForm/CategoryForm.jsx";
@@ -17,60 +12,59 @@ import CategoryForm from "../../components/Categories/CategoryForm/CategoryForm.
 import "./Categories.css";
 
 export default function Categories() {
-	const [categories, setCategories] =
-		useState([]);
+	const [searchParams, setSearchParams] = useSearchParams();
+
+	const typeFromUrl = searchParams.get("type") || "";
+
+	const [categories, setCategories] = useState([]);
 
 	const [search, setSearch] = useState("");
-	const [type, setType] = useState("");
 
-	const [loading, setLoading] =
-		useState(true);
+	const [type, setType] = useState(typeFromUrl);
+
+	const [loading, setLoading] = useState(true);
 
 	const [error, setError] = useState("");
 
-	const [formOpen, setFormOpen] =
-		useState(false);
+	const [formOpen, setFormOpen] = useState(false);
 
-	const [
-		selectedCategory,
-		setSelectedCategory,
-	] = useState(null);
+	const [selectedCategory, setSelectedCategory] = useState(null);
 
-	const [
-		deleteCategory,
-		setDeleteCategory,
-	] = useState(null);
+	const [deleteCategory, setDeleteCategory] = useState(null);
 
-	const [deleting, setDeleting] =
-		useState(false);
+	const [deleting, setDeleting] = useState(false);
 
 	const loadCategories = async () => {
 		try {
 			setLoading(true);
 			setError("");
 
-			const response =
-				await getCategoriesApi({
-					search:
-						search.trim() ||
-						undefined,
-					type: type || undefined,
-				});
+			const response = await getCategoriesApi({
+				search: search.trim() || undefined,
 
-			setCategories(
-				response?.data?.categories ||
-					[],
-			);
+				type: type || undefined,
+			});
+
+			setCategories(response?.data?.categories || []);
 		} catch (requestError) {
-			setError(
-				requestError.response?.data
-					?.message ||
-					"Unable to load categories.",
-			);
+			setError(requestError.response?.data?.message || "Unable to load categories.");
 		} finally {
 			setLoading(false);
 		}
 	};
+
+	/*
+	 * Khi click sidebar:
+	 *
+	 * /categories?type=BEAUTY
+	 * /categories?type=MEDICAL
+	 * /categories?type=TRADE
+	 *
+	 * state type sẽ tự cập nhật.
+	 */
+	useEffect(() => {
+		setType(typeFromUrl);
+	}, [typeFromUrl]);
 
 	useEffect(() => {
 		const timer = setTimeout(() => {
@@ -99,6 +93,20 @@ export default function Categories() {
 		setFormOpen(true);
 	};
 
+	const handleTypeChange = (event) => {
+		const nextType = event.target.value;
+
+		setType(nextType);
+
+		if (nextType) {
+			setSearchParams({
+				type: nextType,
+			});
+		} else {
+			setSearchParams({});
+		}
+	};
+
 	const handleDelete = async () => {
 		if (!deleteCategory?.id) {
 			return;
@@ -107,9 +115,7 @@ export default function Categories() {
 		try {
 			setDeleting(true);
 
-			await deleteCategoryApi(
-				deleteCategory.id,
-			);
+			await deleteCategoryApi(deleteCategory.id);
 
 			setDeleteCategory(null);
 
@@ -124,17 +130,15 @@ export default function Categories() {
 			<div className="categories-heading flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 				<div>
 					<p>Catalog</p>
-					<h1>Categories</h1>
+
+					<h1>{type ? `${type.charAt(0)}${type.slice(1).toLowerCase()} Categories` : "Categories"}</h1>
+
 					<span>
-						Manage product categories.
+						{type ? `Manage ${type.toLowerCase()} product categories.` : "Manage product categories."}
 					</span>
 				</div>
 
-				<button
-					type="button"
-					className="categories-create"
-					onClick={openCreate}
-				>
+				<button type="button" className="categories-create" onClick={openCreate}>
 					<Plus size={17} />
 					Add Category
 				</button>
@@ -146,45 +150,27 @@ export default function Categories() {
 
 					<input
 						value={search}
-						onChange={(event) =>
-							setSearch(
-								event.target.value,
-							)
-						}
+						onChange={(event) => setSearch(event.target.value)}
 						placeholder="Search categories..."
 					/>
 				</div>
 
-				<select
-					value={type}
-					onChange={(event) =>
-						setType(event.target.value)
-					}
-				>
-					<option value="">
-						All types
-					</option>
-					<option value="BEAUTY">
-						Beauty
-					</option>
-					<option value="MEDICAL">
-						Medical
-					</option>
-					<option value="TRADE">
-						Trade
-					</option>
+				<select value={type} onChange={handleTypeChange}>
+					<option value="">All types</option>
+
+					<option value="BEAUTY">Beauty</option>
+
+					<option value="MEDICAL">Medical</option>
+
+					<option value="TRADE">Trade</option>
 				</select>
 			</div>
 
 			<div className="categories-table-card">
 				{loading ? (
-					<div className="categories-state">
-						Loading categories...
-					</div>
+					<div className="categories-state">Loading categories...</div>
 				) : error ? (
-					<div className="categories-state categories-state--error">
-						{error}
-					</div>
+					<div className="categories-state categories-state--error">{error}</div>
 				) : (
 					<div className="categories-table-wrapper">
 						<table className="categories-table">
@@ -200,97 +186,45 @@ export default function Categories() {
 
 							<tbody>
 								{categories.length ? (
-									categories.map(
-										(category) => (
-											<tr
-												key={
-													category.id
-												}
-											>
-												<td>
-													<strong>
-														{
-															category.name
-														}
-													</strong>
+									categories.map((category) => (
+										<tr key={category.id}>
+											<td>
+												<strong>{category.name}</strong>
 
-													<small>
-														{
-															category.slug
-														}
-													</small>
-												</td>
+												<small>{category.slug}</small>
+											</td>
 
-												<td>
-													{
-														category.type
-													}
-												</td>
+											<td>{category.type}</td>
 
-												<td>
-													{
-														category.displayOrder
-													}
-												</td>
+											<td>{category.displayOrder}</td>
 
-												<td>
-													<span
-														className={`categories-status ${
-															category.isActive
-																? "categories-status--active"
-																: ""
-														}`}
-													>
-														{category.isActive
-															? "Active"
-															: "Inactive"}
-													</span>
-												</td>
+											<td>
+												<span
+													className={`categories-status ${
+														category.isActive ? "categories-status--active" : ""
+													}`}
+												>
+													{category.isActive ? "Active" : "Inactive"}
+												</span>
+											</td>
 
-												<td>
-													<div className="categories-actions">
-														<button
-															type="button"
-															onClick={() =>
-																openEdit(
-																	category,
-																)
-															}
-														>
-															<Pencil
-																size={
-																	16
-																}
-															/>
-														</button>
+											<td>
+												<div className="categories-actions">
+													<button type="button" onClick={() => openEdit(category)}>
+														<Pencil size={16} />
+													</button>
 
-														<button
-															type="button"
-															onClick={() =>
-																setDeleteCategory(
-																	category,
-																)
-															}
-														>
-															<Trash2
-																size={
-																	16
-																}
-															/>
-														</button>
-													</div>
-												</td>
-											</tr>
-										),
-									)
+													<button type="button" onClick={() => setDeleteCategory(category)}>
+														<Trash2 size={16} />
+													</button>
+												</div>
+											</td>
+										</tr>
+									))
 								) : (
 									<tr>
-										<td
-											colSpan="5"
-											className="categories-empty"
-										>
-											No categories
-											found.
+										<td colSpan="5" className="categories-empty">
+											No categories found.
 										</td>
 									</tr>
 								)}
@@ -301,12 +235,10 @@ export default function Categories() {
 			</div>
 
 			<CategoryForm
-				key={
-					selectedCategory?.id ||
-					"new-category"
-				}
+				key={selectedCategory?.id || `new-category-${type || "all"}`}
 				open={formOpen}
 				category={selectedCategory}
+				defaultType={selectedCategory ? undefined : type}
 				onClose={closeForm}
 				onSuccess={handleSuccess}
 			/>
@@ -315,9 +247,7 @@ export default function Categories() {
 				open={Boolean(deleteCategory)}
 				category={deleteCategory}
 				loading={deleting}
-				onClose={() =>
-					setDeleteCategory(null)
-				}
+				onClose={() => setDeleteCategory(null)}
 				onConfirm={handleDelete}
 			/>
 		</section>

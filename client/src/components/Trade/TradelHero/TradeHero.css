@@ -1,0 +1,286 @@
+.trade-hero {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	background: #050505;
+}
+
+/* =========================
+   BACKGROUND SLIDER
+========================= */
+
+.trade-hero__slides {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+
+.trade-hero__slide {
+	position: absolute;
+	inset: 0;
+
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+
+	opacity: 0;
+
+	transform: scale(1.03);
+
+	transition:
+		opacity 1.1s ease,
+		transform 6s ease;
+}
+
+.trade-hero__slide--active {
+	opacity: 1;
+	transform: scale(1);
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.trade-hero__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+
+	background:
+		linear-gradient(
+			90deg,
+			rgba(0, 0, 0, 0.94) 0%,
+			rgba(0, 0, 0, 0.84) 32%,
+			rgba(0, 0, 0, 0.5) 58%,
+			rgba(0, 0, 0, 0.15) 100%
+		);
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.trade-hero__inner {
+	position: relative;
+	z-index: 2;
+
+	display: flex;
+	align-items: center;
+
+	width: 100%;
+	max-width: 1440px;
+
+	margin: 0 auto;
+
+	padding-right: 34px;
+	padding-left: 34px;
+    height: 100vh;
+}
+
+.trade-hero__content {
+	position: relative;
+}
+
+/* =========================
+   EYEBROW
+========================= */
+
+.trade-hero__eyebrow {
+	display: block;
+
+	margin-bottom: 20px;
+
+	color: #e3c983;
+
+	font-size: 13px;
+	font-weight: 700;
+
+	letter-spacing: 1.5px;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.trade-hero__content h1 {
+	margin: 0;
+
+	color: #ffffff;
+
+	font-weight: 700;
+	line-height: 1.02;
+
+	letter-spacing: -2px;
+}
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.trade-hero__description {
+	max-width: 590px;
+
+	margin: 28px 0 0;
+
+	color: rgba(255, 255, 255, 0.84);
+
+	font-size: 17px;
+	line-height: 1.65;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.trade-hero__button {
+	display: inline-flex;
+
+	align-items: center;
+	justify-content: center;
+
+	gap: 14px;
+
+	min-height: 52px;
+
+	margin-top: 32px;
+
+	padding: 0 24px;
+
+	border-radius: 5px;
+
+	background: #e3c983;
+
+	color: #111111;
+
+	font-size: 14px;
+	font-weight: 700;
+
+	text-decoration: none;
+
+	transition:
+		background 0.25s ease,
+		transform 0.25s ease;
+}
+
+.trade-hero__button:hover {
+	background: #d2b45f;
+
+	transform: translateY(-2px);
+}
+
+.trade-hero__button svg {
+	transition: transform 0.25s ease;
+}
+
+.trade-hero__button:hover svg {
+	transform: translateX(4px);
+}
+
+/* =========================
+   DOTS
+========================= */
+
+.trade-hero__dots {
+	position: absolute;
+
+	z-index: 3;
+
+	left: 50%;
+	bottom: 26px;
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 8px;
+
+	transform: translateX(-50%);
+}
+
+.trade-hero__dot {
+	width: 7px;
+	height: 7px;
+
+	padding: 0;
+
+	border: 0;
+	border-radius: 999px;
+
+	background: rgba(255, 255, 255, 0.4);
+
+	cursor: pointer;
+
+	transition:
+		width 0.3s ease,
+		background 0.3s ease;
+}
+
+.trade-hero__dot--active {
+	width: 28px;
+
+	background: #e3c983;
+}
+
+/* =========================
+   RESPONSIVE HELPERS
+========================= */
+
+@media (max-width: 1024px) {
+	.trade-hero__inner {
+		padding-right: 28px;
+		padding-left: 28px;
+	}
+
+	.trade-hero__overlay {
+		background:
+			linear-gradient(
+				90deg,
+				rgba(0, 0, 0, 0.92) 0%,
+				rgba(0, 0, 0, 0.78) 55%,
+				rgba(0, 0, 0, 0.32) 100%
+			);
+	}
+}
+
+@media (max-width: 768px) {
+	.trade-hero__inner {
+		padding-right: 22px;
+		padding-left: 22px;
+	}
+
+	.trade-hero__overlay {
+		background:
+			linear-gradient(
+				90deg,
+				rgba(0, 0, 0, 0.9) 0%,
+				rgba(0, 0, 0, 0.75) 100%
+			);
+	}
+
+	.trade-hero__description br {
+		display: none;
+	}
+}
+
+@media (max-width: 576px) {
+	.trade-hero__inner {
+		padding-right: 18px;
+		padding-left: 18px;
+	}
+
+	.trade-hero__content h1 {
+		letter-spacing: -1px;
+	}
+
+	.trade-hero__description {
+		margin-top: 20px;
+	}
+
+	.trade-hero__button {
+		margin-top: 26px;
+	}
+
+	.trade-hero__dots {
+		bottom: 18px;
+	}
+}

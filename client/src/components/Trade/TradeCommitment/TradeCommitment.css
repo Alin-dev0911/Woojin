@@ -1,0 +1,160 @@
+.trade-commitment {
+	width: 100%;
+	background: #0b0b0b;
+}
+
+.trade-commitment__container {
+	width: 100%;
+	max-width: 1440px;
+
+	margin: 0 auto;
+
+	padding-top: 90px;
+	padding-right: 48px;
+	padding-bottom: 100px;
+	padding-left: 48px;
+
+	box-sizing: border-box;
+}
+
+.trade-commitment__heading {
+	width: 100%;
+	max-width: 760px;
+
+	margin: 0 auto 70px;
+
+	text-align: center;
+}
+
+.trade-commitment__eyebrow {
+	display: block;
+
+	margin-bottom: 14px;
+
+	color: #d7ad43;
+
+	font-size: 12px;
+	font-weight: 700;
+
+	letter-spacing: 2px;
+}
+
+.trade-commitment__heading h2 {
+	margin: 0;
+
+	color: #ffffff;
+
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.trade-commitment__heading p {
+	max-width: 720px;
+
+	margin: 20px auto 0;
+
+	color: #aaa69e;
+
+	font-size: 15px;
+	line-height: 1.7;
+
+	text-align: center;
+}
+
+.trade-commitment__grid {
+	width: 100%;
+}
+
+.trade-commitment__item {
+	position: relative;
+
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+
+	min-width: 0;
+
+	padding: 18px 38px;
+
+	text-align: center;
+}
+
+.trade-commitment__item:not(:last-child) {
+	border-right: 1px solid
+		rgba(255, 255, 255, 0.13);
+}
+
+.trade-commitment__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	margin-bottom: 28px;
+
+	color: #d7ad43;
+}
+
+.trade-commitment__item h3 {
+	margin: 0 0 13px;
+
+	color: #ffffff;
+
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.trade-commitment__item p {
+	max-width: 240px;
+
+	margin: 0 auto;
+
+	color: #aaa69e;
+
+	font-size: 14px;
+	line-height: 1.7;
+}
+@media (max-width: 1023px) {
+	.trade-commitment__heading {
+		margin-bottom: 45px;
+	}
+
+	.trade-commitment__item {
+		padding-top: 35px;
+		padding-bottom: 35px;
+	}
+
+	.trade-commitment__item:not(:last-child) {
+		border-right: 0;
+	}
+
+	.trade-commitment__item:nth-child(1),
+	.trade-commitment__item:nth-child(2) {
+		border-bottom: 1px solid
+			rgba(255, 255, 255, 0.1);
+	}
+}
+
+@media (max-width: 639px) {
+	.trade-commitment__container {
+		padding-top: 65px;
+		padding-bottom: 70px;
+	}
+
+	.trade-commitment__heading {
+		margin-bottom: 30px;
+	}
+
+	.trade-commitment__item {
+		padding: 28px 10px;
+	}
+
+	.trade-commitment__item:nth-child(1),
+	.trade-commitment__item:nth-child(2) {
+		border-bottom: 0;
+	}
+
+	.trade-commitment__item:not(:last-child) {
+		border-bottom: 1px solid
+			rgba(255, 255, 255, 0.1);
+	}
+}

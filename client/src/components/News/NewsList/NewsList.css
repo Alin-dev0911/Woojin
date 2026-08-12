@@ -1,0 +1,165 @@
+.news-list {
+	background: #f7f5f0;
+	padding: 100px 0 120px;
+}
+
+.news-list__top {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 40px;
+	margin-bottom: 50px;
+}
+
+.news-list__top > div:first-child > span {
+	display: block;
+	margin-bottom: 12px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	color: #aa8a3f;
+}
+
+.news-list__top h2 {
+	margin: 0;
+	font-size: 42px;
+	line-height: 1.15;
+	color: #151515;
+}
+
+.news-list__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.news-list__filter {
+	border: 1px solid #d8d4ca;
+	background: transparent;
+	padding: 10px 18px;
+	font-size: 13px;
+	color: #555;
+	transition: 0.25s ease;
+}
+
+.news-list__filter:hover,
+.news-list__filter--active {
+	border-color: #111;
+	background: #111;
+	color: #fff;
+}
+
+.news-card {
+	display: block;
+	overflow: hidden;
+	background: #fff;
+	color: inherit;
+}
+
+.news-card__image {
+	height: 250px;
+	overflow: hidden;
+	background: #e9e6df;
+}
+
+.news-card__image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.45s ease;
+}
+
+.news-card:hover .news-card__image img {
+	transform: scale(1.045);
+}
+
+.news-card__content {
+	padding: 24px;
+}
+
+.news-card__meta {
+	display: flex;
+	justify-content: space-between;
+	gap: 15px;
+	margin-bottom: 16px;
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #aa8a3f;
+}
+
+.news-card__meta time {
+	color: #999;
+}
+
+.news-card h3 {
+	margin: 0;
+	font-size: 21px;
+	line-height: 1.4;
+	color: #171717;
+}
+
+.news-card p {
+	display: -webkit-box;
+	margin: 14px 0 0;
+	overflow: hidden;
+	font-size: 14px;
+	line-height: 1.7;
+	color: #6e6e6e;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+.news-card__more {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin-top: 22px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.news-list__state {
+	padding: 80px 0;
+	text-align: center;
+	color: #777;
+}
+
+.news-list__pagination {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 55px;
+}
+
+.news-list__page {
+	width: 42px;
+	height: 42px;
+	border: 1px solid #d3d0c9;
+	background: transparent;
+}
+
+.news-list__page--active {
+	background: #111;
+	border-color: #111;
+	color: #fff;
+}
+
+@media (max-width: 767px) {
+	.news-list {
+		padding: 75px 0;
+	}
+
+	.news-list__top {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.news-list__top h2 {
+		font-size: 32px;
+	}
+
+	.news-card__image {
+		height: 220px;
+	}
+}

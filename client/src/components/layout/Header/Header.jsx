@@ -8,6 +8,7 @@ const navigation = [
 	{ label: "Beauty", path: "/beauty" },
 	{ label: "Medical & Service", path: "/medical-service" },
 	{ label: "Trade", path: "/trade" },
+	{ label: "News", path: "/news" },
 	{ label: "Contact", path: "/contact" },
 ];
 

@@ -1,0 +1,229 @@
+.activity-logs-page {
+	padding: 34px;
+}
+
+.activity-logs-heading {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 24px;
+}
+
+.activity-logs-eyebrow {
+	display: block;
+	margin-bottom: 10px;
+	color: #a6812f;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 1.5px;
+}
+
+.activity-logs-heading h1 {
+	margin: 0;
+	color: #151515;
+	font-size: 32px;
+	font-weight: 700;
+}
+
+.activity-logs-heading p {
+	margin: 10px 0 0;
+	color: #929292;
+	font-size: 14px;
+}
+
+.activity-logs-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border: 1px solid #e5dfd3;
+	border-radius: 9px;
+	background: #fff;
+	color: #9b7929;
+}
+
+.activity-logs-toolbar {
+	display: flex;
+	gap: 12px;
+	padding: 14px;
+	margin-bottom: 22px;
+	border: 1px solid #e8e4dd;
+	border-radius: 12px;
+	background: #fff;
+}
+
+.activity-logs-search {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 10px;
+	min-height: 42px;
+	padding: 0 14px;
+	border: 1px solid #e5e1da;
+	border-radius: 9px;
+	color: #999;
+}
+
+.activity-logs-search input {
+	width: 100%;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: #222;
+	font-size: 14px;
+}
+
+.activity-logs-filter {
+	width: 180px;
+	min-height: 42px;
+	padding: 0 13px;
+	border: 1px solid #e5e1da;
+	border-radius: 9px;
+	outline: 0;
+	background: #fff;
+	color: #222;
+}
+
+.activity-logs-table-wrapper {
+	overflow: hidden;
+	border: 1px solid #e8e4dd;
+	border-radius: 12px;
+	background: #fff;
+}
+
+.activity-logs-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.activity-logs-table th {
+	padding: 15px 16px;
+	border-bottom: 1px solid #ebe7df;
+	color: #979797;
+	font-size: 11px;
+	font-weight: 700;
+	text-align: left;
+}
+
+.activity-logs-table td {
+	padding: 14px 16px;
+	border-bottom: 1px solid #eeeae4;
+	color: #555;
+	font-size: 13px;
+	vertical-align: middle;
+}
+
+.activity-logs-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.activity-log-user {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.activity-log-avatar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	flex-shrink: 0;
+	border-radius: 8px;
+	background: #f1ead6;
+	color: #9b7929;
+	font-weight: 700;
+}
+
+.activity-log-user strong {
+	display: block;
+	color: #222;
+	font-size: 12px;
+}
+
+.activity-log-user span {
+	display: block;
+	margin-top: 2px;
+	color: #999;
+	font-size: 11px;
+}
+
+.activity-log-module {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.activity-log-action {
+	display: inline-flex;
+	padding: 5px 9px;
+	border-radius: 999px;
+	background: #f2f2f2;
+	color: #666;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.activity-log-action-create {
+	background: #e7f6eb;
+	color: #35934c;
+}
+
+.activity-log-action-update {
+	background: #fff5d9;
+	color: #9a7622;
+}
+
+.activity-log-action-delete {
+	background: #fff0ed;
+	color: #bc4b3d;
+}
+
+.activity-log-description {
+	max-width: 360px;
+	line-height: 1.5;
+}
+
+.activity-log-ip {
+	color: #888;
+	font-family: monospace;
+	font-size: 11px;
+}
+
+.activity-logs-empty {
+	padding: 50px !important;
+	color: #999 !important;
+	text-align: center;
+}
+
+.activity-logs-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 14px;
+	padding: 15px 18px;
+	border-top: 1px solid #ebe7df;
+}
+
+.activity-logs-pagination span {
+	color: #777;
+	font-size: 13px;
+}
+
+.activity-logs-pagination button {
+	padding: 8px 13px;
+	border: 1px solid #e3ded6;
+	border-radius: 7px;
+	background: #fff;
+	color: #555;
+	cursor: pointer;
+}
+
+.activity-logs-pagination button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}

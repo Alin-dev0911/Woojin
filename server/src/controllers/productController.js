@@ -1,6 +1,6 @@
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiResponse from "../utils/ApiResponse.js";
-
+import Product from "../models/Product.js";
 import {
 	createProduct as createProductService,
 	getProductList as getProductListService,
@@ -17,52 +17,80 @@ import {
 import {
 	createActivityLog,
 } from "../services/activityLogService.js";
-export const getProducts = async (req, res) => {
-	try {
-		const products = await Product.find({ isActive: true }).sort({
-			createdAt: -1,
-		});
+export const getProducts = asyncHandler(async (req, res) => {
+	const { type = "", category = "", featured, search = "", page = 1, limit = 20 } = req.query;
 
-		res.status(200).json({
-			success: true,
-			count: products.length,
-			data: products,
-		});
-	} catch (error) {
-		res.status(500).json({
-			success: false,
-			message: "Không thể lấy danh sách sản phẩm",
-			error: error.message,
-		});
+	const parsedPage = Math.max(Number(page) || 1, 1);
+
+	const parsedLimit = Math.min(Math.max(Number(limit) || 20, 1), 100);
+
+	const query = {
+		isActive: true,
+		isDeleted: false,
+	};
+
+	if (type && ["BEAUTY", "MEDICAL", "TRADE"].includes(type)) {
+		query.type = type;
 	}
-};
 
-export const getProductBySlug = async (req, res) => {
-	try {
-		const product = await Product.findOne({
-			slug: req.params.slug,
-			isActive: true,
-		});
-
-		if (!product) {
-			return res.status(404).json({
-				success: false,
-				message: "Không tìm thấy sản phẩm",
-			});
-		}
-
-		res.status(200).json({
-			success: true,
-			data: product,
-		});
-	} catch (error) {
-		res.status(500).json({
-			success: false,
-			message: "Không thể lấy chi tiết sản phẩm",
-			error: error.message,
-		});
+	if (category) {
+		query.category = category;
 	}
-};
+
+	if (featured !== undefined) {
+		query.featured = String(featured) === "true";
+	}
+
+	if (search.trim()) {
+		const regex = new RegExp(search.trim(), "i");
+
+		query.$or = [{ name: regex }, { shortDescription: regex }, { description: regex }];
+	}
+
+	const [products, totalItems] = await Promise.all([
+		Product.find(query)
+			.populate("category", "name slug type")
+			.sort({
+				displayOrder: 1,
+				createdAt: -1,
+			})
+			.skip((parsedPage - 1) * parsedLimit)
+			.limit(parsedLimit),
+
+		Product.countDocuments(query),
+	]);
+
+	return res.status(200).json(
+		new ApiResponse(true, "Public products retrieved successfully.", {
+			products: products.map((product) => product.toSafeObject()),
+
+			pagination: {
+				page: parsedPage,
+				limit: parsedLimit,
+				totalItems,
+				totalPages: Math.ceil(totalItems / parsedLimit),
+			},
+		}),
+	);
+});
+
+export const getProductBySlug = asyncHandler(async (req, res) => {
+	const product = await Product.findOne({
+		slug: req.params.slug,
+		isActive: true,
+		isDeleted: false,
+	}).populate("category", "name slug type");
+
+	if (!product) {
+		return res.status(404).json(new ApiResponse(false, "Product not found."));
+	}
+
+	return res.status(200).json(
+		new ApiResponse(true, "Product retrieved successfully.", {
+			product: product.toSafeObject(),
+		}),
+	);
+});
 
 export const createProduct =
 	asyncHandler(async (req, res) => {

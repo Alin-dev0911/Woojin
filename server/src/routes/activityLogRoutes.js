@@ -1,22 +1,13 @@
 import express from "express";
 
-import {
-	getActivityLogList,
-} from "../controllers/activityLogController.js";
+import { getActivityLogList } from "../controllers/activityLogController.js";
 
 import { authenticate } from "../middlewares/authMiddleware.js";
-import { requirePermission } from "../middlewares/permissionMiddleware.js";
+
+import { requireSuperAdmin } from "../middlewares/roleMiddleware.js";
 
 const router = express.Router();
 
-router.get(
-	"/",
-	authenticate,
-	requirePermission(
-		"analytics",
-		"view",
-	),
-	getActivityLogList,
-);
+router.get("/", authenticate, requireSuperAdmin, getActivityLogList);
 
 export default router;

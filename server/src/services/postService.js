@@ -6,14 +6,7 @@ import {
 	uploadImageBuffer,
 } from "./uploadService.js";
 
-export const getPostList = async ({
-	page = 1,
-	limit = 10,
-	search,
-	status,
-	category,
-	featured,
-}) => {
+export const getPostList = async ({ page = 1, limit = 10, search, status, category, businessArea, featured }) => {
 	const filter = {};
 
 	if (search) {
@@ -27,36 +20,31 @@ export const getPostList = async ({
 	}
 
 	if (category) {
-		filter.category = category;
+		filter.category = category.toUpperCase();
+	}
+
+	if (businessArea) {
+		filter.businessArea = businessArea.toUpperCase();
 	}
 
 	if (featured !== undefined) {
-		filter.featured =
-			String(featured) === "true";
+		filter.featured = String(featured) === "true";
 	}
 
-	const skip =
-		(Number(page) - 1) * Number(limit);
+	const skip = (Number(page) - 1) * Number(limit);
 
-	const [posts, totalItems] =
-		await Promise.all([
-			Post.find(filter)
-				.populate(
-					"createdBy",
-					"fullName username",
-				)
-				.populate(
-					"updatedBy",
-					"fullName username",
-				)
-				.sort({
-					createdAt: -1,
-				})
-				.skip(skip)
-				.limit(Number(limit)),
+	const [posts, totalItems] = await Promise.all([
+		Post.find(filter)
+			.populate("createdBy", "fullName username")
+			.populate("updatedBy", "fullName username")
+			.sort({
+				createdAt: -1,
+			})
+			.skip(skip)
+			.limit(Number(limit)),
 
-			Post.countDocuments(filter),
-		]);
+		Post.countDocuments(filter),
+	]);
 
 	return {
 		posts,
@@ -64,9 +52,7 @@ export const getPostList = async ({
 			page: Number(page),
 			limit: Number(limit),
 			totalItems,
-			totalPages: Math.ceil(
-				totalItems / Number(limit),
-			),
+			totalPages: Math.ceil(totalItems / Number(limit)),
 		},
 	};
 };
@@ -93,40 +79,32 @@ export const getPostById = async (id) => {
 	return post;
 };
 
-export const getPublicPostBySlug = async (
-	slug,
-) => {
-	const post = await Post.findOne({
-		slug,
-		status: "PUBLISHED",
-	})
-		.populate(
-			"createdBy",
-			"fullName username",
-		);
+export const getPublicPostBySlug = async (slug) => {
+	const post = await Post.findOneAndUpdate(
+		{
+			slug,
+			status: "PUBLISHED",
+		},
+		{
+			$inc: {
+				views: 1,
+			},
+		},
+		{
+			new: true,
+		},
+	).populate("createdBy", "fullName username");
 
 	if (!post) {
-		const error = new Error(
-			"Post not found.",
-		);
+		const error = new Error("Post not found.");
 		error.statusCode = 404;
 		throw error;
 	}
 
-	post.views += 1;
-
-	await post.save();
-
 	return post;
 };
 
-export const getPublicPostList = async ({
-	page = 1,
-	limit = 10,
-	search,
-	category,
-	featured,
-}) => {
+export const getPublicPostList = async ({ page = 1, limit = 10, search, category, businessArea, featured }) => {
 	const filter = {
 		status: "PUBLISHED",
 	};
@@ -138,32 +116,31 @@ export const getPublicPostList = async ({
 	}
 
 	if (category) {
-		filter.category = category;
+		filter.category = category.toUpperCase();
+	}
+
+	if (businessArea) {
+		filter.businessArea = businessArea.toUpperCase();
 	}
 
 	if (featured !== undefined) {
-		filter.featured =
-			String(featured) === "true";
+		filter.featured = String(featured) === "true";
 	}
 
-	const skip =
-		(Number(page) - 1) * Number(limit);
+	const skip = (Number(page) - 1) * Number(limit);
 
-	const [posts, totalItems] =
-		await Promise.all([
-			Post.find(filter)
-				.select(
-					"-content",
-				)
-				.sort({
-					publishedAt: -1,
-					createdAt: -1,
-				})
-				.skip(skip)
-				.limit(Number(limit)),
+	const [posts, totalItems] = await Promise.all([
+		Post.find(filter)
+			.select("-content")
+			.sort({
+				publishedAt: -1,
+				createdAt: -1,
+			})
+			.skip(skip)
+			.limit(Number(limit)),
 
-			Post.countDocuments(filter),
-		]);
+		Post.countDocuments(filter),
+	]);
 
 	return {
 		posts,
@@ -171,9 +148,7 @@ export const getPublicPostList = async ({
 			page: Number(page),
 			limit: Number(limit),
 			totalItems,
-			totalPages: Math.ceil(
-				totalItems / Number(limit),
-			),
+			totalPages: Math.ceil(totalItems / Number(limit)),
 		},
 	};
 };

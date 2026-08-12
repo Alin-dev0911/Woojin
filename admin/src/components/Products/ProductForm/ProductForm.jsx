@@ -1,10 +1,7 @@
 import { X } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
-import {
-	createProductApi,
-	updateProductApi,
-} from "../../../api/productApi.js";
+import { createProductApi, updateProductApi } from "../../../api/productApi.js";
 
 import ProductMediaManager from "../ProductMediaManager/ProductMediaManager.jsx";
 
@@ -15,69 +12,76 @@ const createInitialForm = (product) => ({
 
 	slug: product?.slug || "",
 
-	category:
-		product?.category?.id ||
-		product?.category?._id ||
-		product?.category ||
-		"",
+	category: product?.category?.id || product?.category?._id || product?.category || "",
 
 	type: product?.type || "TRADE",
 
-	shortDescription:
-		product?.shortDescription || "",
+	shortDescription: product?.shortDescription || "",
 
-	description:
-		product?.description || "",
+	description: product?.description || "",
 
-	displayOrder:
-		product?.displayOrder ?? 0,
+	displayOrder: product?.displayOrder ?? 0,
 
-	featured:
-		product?.featured ?? false,
+	featured: product?.featured ?? false,
 
-	isActive:
-		product?.isActive ?? true,
+	isActive: product?.isActive ?? true,
 
-	specifications:
-		product?.specifications || [],
+	specifications: product?.specifications || [],
 });
 
-export default function ProductForm({
-	open,
-	product,
-	categories,
-	onClose,
-	onSuccess,
-}) {
-	const [form, setForm] = useState(() =>
-		createInitialForm(product),
-	);
+export default function ProductForm({ open, product, categories, onClose, onSuccess }) {
+	const [form, setForm] = useState(() => createInitialForm(product));
 
-	const [loading, setLoading] =
-		useState(false);
+	const [loading, setLoading] = useState(false);
 
-	const [error, setError] =
-		useState("");
+	const [error, setError] = useState("");
+
+	/*
+	 * Chỉ lấy những category
+	 * có cùng type với Product.
+	 *
+	 * Ví dụ:
+	 * BEAUTY  -> Skincare, Sun Care...
+	 * MEDICAL -> Medical Device...
+	 * TRADE   -> Trade Service...
+	 */
+	const filteredCategories = useMemo(() => {
+		if (!form.type) {
+			return [];
+		}
+
+		return (categories || []).filter((category) => category.type === form.type);
+	}, [categories, form.type]);
 
 	if (!open) {
 		return null;
 	}
 
 	const handleChange = (event) => {
-		const {
-			name,
-			value,
-			type,
-			checked,
-		} = event.target;
+		const { name, value, type, checked } = event.target;
+
+		/*
+		 * Khi đổi Product Type
+		 * phải reset category.
+		 *
+		 * Tránh trường hợp:
+		 * Type = BEAUTY
+		 * Category = Trade Service
+		 */
+		if (name === "type") {
+			setForm((current) => ({
+				...current,
+				type: value,
+				category: "",
+			}));
+
+			return;
+		}
 
 		setForm((current) => ({
 			...current,
 
-			[name]:
-				type === "checkbox"
-					? checked
-					: value,
+			[name]: type === "checkbox" ? checked : value,
 		}));
 	};
 
@@ -94,14 +98,8 @@ export default function ProductForm({
 				: value
 						.toLowerCase()
 						.trim()
-						.replace(
-							/[^a-z0-9]+/g,
-							"-",
-						)
-						.replace(
-							/^-|-$/g,
-							"",
-						),
+						.replace(/[^a-z0-9]+/g, "-")
+						.replace(/^-|-$/g, ""),
 		}));
 	};
 
@@ -119,24 +117,18 @@ export default function ProductForm({
 		}));
 	};
 
-	const updateSpecification = (
-		index,
-		key,
-		value,
-	) => {
+	const updateSpecification = (index, key, value) => {
 		setForm((current) => ({
 			...current,
 
-			specifications:
-				current.specifications.map(
-					(item, itemIndex) =>
-						itemIndex === index
-							? {
-									...item,
-									[key]: value,
-								}
-							: item,
-				),
+			specifications: current.specifications.map((item, itemIndex) =>
+				itemIndex === index
+					? {
+							...item,
+							[key]: value,
+						}
+					: item,
+			),
 		}));
 	};
 
@@ -144,11 +136,7 @@ export default function ProductForm({
 		setForm((current) => ({
 			...current,
 
-			specifications:
-				current.specifications.filter(
-					(_, itemIndex) =>
-						itemIndex !== index,
-				),
+			specifications: current.specifications.filter((_, itemIndex) => itemIndex !== index),
 		}));
 	};
 
@@ -162,38 +150,22 @@ export default function ProductForm({
 			const payload = {
 				...form,
 
-				displayOrder: Number(
-					form.displayOrder,
-				),
+				displayOrder: Number(form.displayOrder),
 
-				specifications:
-					form.specifications.filter(
-						(item) =>
-							item.title.trim() &&
-							item.value.trim(),
-					),
+				specifications: form.specifications.filter((item) => item.title.trim() && item.value.trim()),
 			};
 
 			if (product?.id) {
-				await updateProductApi(
-					product.id,
-					payload,
-				);
+				await updateProductApi(product.id, payload);
 			} else {
-				await createProductApi(
-					payload,
-				);
+				await createProductApi(payload);
 			}
 
 			await onSuccess?.();
 
 			onClose();
 		} catch (requestError) {
-			setError(
-				requestError.response?.data
-					?.message ||
-					"Unable to save product.",
-			);
+			setError(requestError.response?.data?.message || "Unable to save product.");
 		} finally {
 			setLoading(false);
 		}
@@ -204,168 +176,90 @@ export default function ProductForm({
 			<div className="product-form-modal w-[calc(100%-24px)] max-w-4xl">
 				<div className="product-form-header">
 					<div>
-						<p>
-							Product Management
-						</p>
+						<p>Product Management</p>
 
-						<h2>
-							{product
-								? "Edit Product"
-								: "Create Product"}
-						</h2>
+						<h2>{product ? "Edit Product" : "Create Product"}</h2>
 					</div>
 
-					<button
-						type="button"
-						onClick={onClose}
-						aria-label="Close"
-					>
+					<button type="button" onClick={onClose} aria-label="Close">
 						<X size={20} />
 					</button>
 				</div>
 
-				<form
-					onSubmit={handleSubmit}
-					className="product-form-body"
-				>
+				<form onSubmit={handleSubmit} className="product-form-body">
 					<div className="grid grid-cols-1 gap-5 md:grid-cols-2">
 						<div className="product-field">
 							<label>Name</label>
 
-							<input
-								name="name"
-								value={form.name}
-								onChange={
-									handleNameChange
-								}
-								required
-							/>
+							<input name="name" value={form.name} onChange={handleNameChange} required />
 						</div>
 
 						<div className="product-field">
 							<label>Slug</label>
 
-							<input
-								name="slug"
-								value={form.slug}
-								onChange={
-									handleChange
-								}
-								required
-							/>
+							<input name="slug" value={form.slug} onChange={handleChange} required />
 						</div>
 
-						<div className="product-field">
-							<label>
-								Category
-							</label>
-
-							<select
-								name="category"
-								value={
-									form.category
-								}
-								onChange={
-									handleChange
-								}
-								required
-							>
-								<option value="">
-									Select category
-								</option>
-
-								{categories.map(
-									(category) => (
-										<option
-											key={
-												category.id
-											}
-											value={
-												category.id
-											}
-										>
-											{
-												category.name
-											}
-										</option>
-									),
-								)}
-							</select>
-						</div>
-
+						{/* TYPE */}
 						<div className="product-field">
 							<label>Type</label>
 
-							<select
-								name="type"
-								value={form.type}
-								onChange={
-									handleChange
-								}
-							>
-								<option value="BEAUTY">
-									Beauty
-								</option>
+							<select name="type" value={form.type} onChange={handleChange} required>
+								<option value="BEAUTY">Beauty</option>
 
-								<option value="MEDICAL">
-									Medical
-								</option>
+								<option value="MEDICAL">Medical</option>
 
-								<option value="TRADE">
-									Trade
-								</option>
+								<option value="TRADE">Trade</option>
 							</select>
 						</div>
 
+						{/* CATEGORY */}
+						<div className="product-field">
+							<label>Category</label>
+
+							<select name="category" value={form.category} onChange={handleChange} required>
+								<option value="">Select category</option>
+
+								{filteredCategories.map((category) => (
+									<option key={category.id || category._id} value={category.id || category._id}>
+										{category.name}
+									</option>
+								))}
+							</select>
+
+							{filteredCategories.length === 0 && (
+								<p className="product-field__hint">
+									No categories for {form.type}. Create one in Categories first.
+								</p>
+							)}
+						</div>
+
 						<div className="product-field md:col-span-2">
-							<label>
-								Short description
-							</label>
+							<label>Short description</label>
 
 							<textarea
 								name="shortDescription"
-								value={
-									form.shortDescription
-								}
-								onChange={
-									handleChange
-								}
+								value={form.shortDescription}
+								onChange={handleChange}
 								rows="2"
 							/>
 						</div>
 
 						<div className="product-field md:col-span-2">
-							<label>
-								Description
-							</label>
+							<label>Description</label>
 
-							<textarea
-								name="description"
-								value={
-									form.description
-								}
-								onChange={
-									handleChange
-								}
-								rows="5"
-							/>
+							<textarea name="description" value={form.description} onChange={handleChange} rows="5" />
 						</div>
 
 						<div className="product-field">
-							<label>
-								Display order
-							</label>
+							<label>Display order</label>
 
 							<input
 								type="number"
 								name="displayOrder"
 								min="0"
-								value={
-									form.displayOrder
-								}
-								onChange={
-									handleChange
-								}
+								value={form.displayOrder}
+								onChange={handleChange}
 							/>
 						</div>
 
@@ -374,14 +268,9 @@ export default function ProductForm({
 								<input
 									type="checkbox"
 									name="featured"
-									checked={
-										form.featured
-									}
-									onChange={
-										handleChange
-									}
+									checked={form.featured}
+									onChange={handleChange}
 								/>
-
 								Featured
 							</label>
 
@@ -389,14 +278,9 @@ export default function ProductForm({
 								<input
 									type="checkbox"
 									name="isActive"
-									checked={
-										form.isActive
-									}
-									onChange={
-										handleChange
-									}
+									checked={form.isActive}
+									onChange={handleChange}
 								/>
-
 								Active
 							</label>
 						</div>
@@ -404,109 +288,52 @@ export default function ProductForm({
 
 					<div className="product-specifications">
 						<div className="product-specifications__header">
-							<h3>
-								Specifications
-							</h3>
+							<h3>Specifications</h3>
 
-							<button
-								type="button"
-								onClick={
-									addSpecification
-								}
-							>
+							<button type="button" onClick={addSpecification}>
 								+ Add
 							</button>
 						</div>
 
-						{form.specifications.map(
-							(item, index) => (
-								<div
-									key={index}
-									className="product-specification grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_auto]"
-								>
-									<input
-										placeholder="Title"
-										value={
-											item.title
-										}
-										onChange={(
-											event,
-										) =>
-											updateSpecification(
-												index,
-												"title",
-												event
-													.target
-													.value,
-											)
-										}
-									/>
+						{form.specifications.map((item, index) => (
+							<div
+								key={index}
+								className="product-specification grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_auto]"
+							>
+								<input
+									placeholder="Title"
+									value={item.title}
+									onChange={(event) => updateSpecification(index, "title", event.target.value)}
+								/>
 
-									<input
-										placeholder="Value"
-										value={
-											item.value
-										}
-										onChange={(
-											event,
-										) =>
-											updateSpecification(
-												index,
-												"value",
-												event
-													.target
-													.value,
-											)
-										}
-									/>
+								<input
+									placeholder="Value"
+									value={item.value}
+									onChange={(event) => updateSpecification(index, "value", event.target.value)}
+								/>
 
-									<button
-										type="button"
-										onClick={() =>
-											removeSpecification(
-												index,
-											)
-										}
-									>
-										Remove
-									</button>
-								</div>
-							),
-						)}
+								<button type="button" onClick={() => removeSpecification(index)}>
+									Remove
+								</button>
+							</div>
+						))}
 					</div>
 
 					{product?.id && (
-					<div className="product-form-media-section">
-						<ProductMediaManager
-							product={product}
-							onUpdated={onSuccess}
-						/>
-					</div>
-				)}
-
-					{error && (
-						<div className="product-form-error">
-							{error}
+						<div className="product-form-media-section">
+							<ProductMediaManager product={product} onUpdated={onSuccess} />
 						</div>
 					)}
 
+					{error && <div className="product-form-error">{error}</div>}
+
 					<div className="product-form-actions">
-						<button
-							type="button"
-							className="product-form-cancel"
-							onClick={onClose}
-						>
+						<button type="button" className="product-form-cancel" onClick={onClose}>
 							Cancel
 						</button>
 
-						<button
-							type="submit"
-							className="product-form-save"
-							disabled={loading}
-						>
-							{loading
-								? "Saving..."
-								: "Save Product"}
+						<button type="submit" className="product-form-save" disabled={loading}>
+							{loading ? "Saving..." : "Save Product"}
 						</button>
 					</div>
 				</form>
