@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { getPublicProducts } from "../../../api/productApi";
 
-import "./medicalAllProducts.css";
+import "./MedicalAllProducts.css";
 
 const PRODUCTS_PER_PAGE = 8;
 
