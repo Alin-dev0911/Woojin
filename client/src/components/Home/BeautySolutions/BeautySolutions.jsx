@@ -1,39 +1,56 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
+import { getPublicProducts } from "../../../api/productApi";
+
 import "./BeautySolutions.css";
 
 import beautyThumb from "../../../assets/images/beauty-thumb.png";
-import beautyOem from "../../../assets/images/DSC04012-편집.jpg";
-import beautyPrivateLabel from "../../../assets/images/DSC04796.jpg";
-import beautyDistribution from "../../../assets/images/DSC08914.jpg";
-
-const beautyServices = [
-	{
-		id: 1,
-		label: "OEM / ODM",
-		image: beautyOem,
-		eyebrow: "Product Manufacturing",
-		title: "Custom cosmetic production",
-		description: "Develop formulas, packaging and production workflows tailored to your target market.",
-	},
-	{
-		id: 2,
-		label: "Private Label",
-		image: beautyPrivateLabel,
-		eyebrow: "Brand Development",
-		title: "From concept to packaging",
-		description: "Build a complete K-beauty brand with product strategy, identity and market-ready packaging.",
-	},
-	{
-		id: 3,
-		label: "Global Distribution",
-		image: beautyDistribution,
-		eyebrow: "Market Expansion",
-		title: "Launch and scale globally",
-		description: "Expand your products through WooJin’s international trade and distribution network.",
-	},
-];
 
 export default function BeautySolutions() {
+	const [products, setProducts] = useState([]);
+
+	const [loading, setLoading] = useState(true);
+
+	useEffect(() => {
+		let cancelled = false;
+
+		const fetchProducts = async () => {
+			try {
+				setLoading(true);
+
+				const response = await getPublicProducts({
+					type: "BEAUTY",
+					page: 1,
+					limit: 3,
+				});
+
+				if (!cancelled) {
+					setProducts(response.data?.products || []);
+				}
+			} catch (error) {
+				console.error("Failed to load beauty products:", error);
+
+				if (!cancelled) {
+					setProducts([]);
+				}
+			} finally {
+				if (!cancelled) {
+					setLoading(false);
+				}
+			}
+		};
+
+		void fetchProducts();
+
+		return () => {
+			cancelled = true;
+		};
+	}, []);
+
+	const getThumbnail = (product) =>
+		product.thumbnail?.url || product.images?.[0]?.url || "/images/placeholder-product.jpg";
+
 	return (
 		<section className="beauty-solutions">
 			<div className="beauty-solutions__container">
@@ -52,51 +69,67 @@ export default function BeautySolutions() {
 						</p>
 
 						<div className="beauty-solutions__actions flex-col sm:flex-row">
-							<Link to="/contact" className="beauty-solutions__button beauty-solutions__button--outline">
-								Start Your Brand
+							<Link
+								to="/beauty"
+								className="
+									beauty-solutions__button
+									beauty-solutions__button--outline
+								"
+							>
+								Explore Beauty
 							</Link>
 
-							<Link to="/contact" className="beauty-solutions__button beauty-solutions__button--gold">
+							<Link
+								to="/contact"
+								className="
+									beauty-solutions__button
+									beauty-solutions__button--gold
+								"
+							>
 								Consult Our Experts
 							</Link>
 						</div>
 					</div>
 				</div>
 
-				<div className="beauty-solutions__grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-					{beautyServices.map((service) => (
-						<article className="beauty-solutions__card" key={service.id}>
-							<div className="beauty-solutions__card-image">
-								<span className="beauty-solutions__card-label">{service.label}</span>
+				{loading ? (
+					<div className="beauty-solutions__state">Loading beauty products...</div>
+				) : products.length === 0 ? (
+					<div className="beauty-solutions__state">No beauty products available.</div>
+				) : (
+					<div className="beauty-solutions__grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+						{products.map((product) => (
+							<Link
+								key={product.id || product._id}
+								to={`/products/${product.slug}`}
+								className="medical-card"
+							>
+								<div className="beauty-solutions__card-image">
+									<span className="beauty-solutions__card-label">
+										{product.category?.name || "Beauty"}
+									</span>
 
-								<img src={service.image} alt={service.title} />
-							</div>
+									<img src={getThumbnail(product)} alt={product.name} loading="lazy" />
+								</div>
 
-							<div className="beauty-solutions__card-content">
-								<span className="beauty-solutions__card-eyebrow">{service.eyebrow}</span>
+								<div className="beauty-solutions__card-content">
+									<span className="beauty-solutions__card-eyebrow">
+										{product.category?.name || "Beauty Product"}
+									</span>
 
-								<h3>{service.title}</h3>
+									<h3>{product.name}</h3>
 
-								<p>{service.description}</p>
+									{product.shortDescription && <p>{product.shortDescription}</p>}
 
-								<Link to="/beauty" className="beauty-solutions__card-link">
-									Learn More
-									<span aria-hidden="true">→</span>
-								</Link>
-							</div>
-						</article>
-					))}
-				</div>
-
-				<div className="beauty-solutions__pagination">
-					<button
-						type="button"
-						className="beauty-solutions__pagination-dot beauty-solutions__pagination-dot--active"
-						aria-label="Slide 1"
-					/>
-					<button type="button" className="beauty-solutions__pagination-dot" aria-label="Slide 2" />
-					<button type="button" className="beauty-solutions__pagination-dot" aria-label="Slide 3" />
-				</div>
+									<div className="beauty-solutions__card-link">
+										Learn More
+										<span aria-hidden="true">→</span>
+									</div>
+								</div>
+							</Link>
+						))}
+					</div>
+				)}
 			</div>
 		</section>
 	);

@@ -1,0 +1,429 @@
+.profile-menu {
+	width: 360px;
+	max-width: calc(100vw - 32px);
+	padding: 20px;
+	background: #ffffff;
+	border: 1px solid #e8e3d8;
+	border-radius: 18px;
+	box-shadow:
+		0 18px 45px rgba(20, 20, 20, 0.12),
+		0 4px 12px rgba(20, 20, 20, 0.05);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.profile-menu__header {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	padding-right: 32px;
+	padding-bottom: 18px;
+	border-bottom: 1px solid #eee9df;
+}
+
+.profile-menu__avatar {
+	position: relative;
+	width: 56px;
+	height: 56px;
+	flex-shrink: 0;
+}
+
+.profile-menu__avatar > img,
+.profile-menu__avatar > span {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+}
+
+.profile-menu__avatar > img {
+	display: block;
+	object-fit: cover;
+	border: 2px solid #eee7d7;
+}
+
+.profile-menu__avatar > span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #181818;
+	color: #ffffff;
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+.profile-menu__avatar > button {
+	position: absolute;
+	right: -3px;
+	bottom: -2px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 25px;
+	height: 25px;
+
+	padding: 0;
+
+	border: 2px solid #ffffff;
+	border-radius: 50%;
+
+	background: #dcb454;
+	color: #111111;
+
+	cursor: pointer;
+
+	transition:
+		background 0.2s ease,
+		transform 0.2s ease;
+}
+
+.profile-menu__avatar > button:hover {
+	background: #cda342;
+	transform: scale(1.06);
+}
+
+.profile-menu__avatar > button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	transform: none;
+}
+
+/* USER INFORMATION */
+
+.profile-menu__header > div:nth-child(2) {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	gap: 3px;
+}
+
+.profile-menu__header strong {
+	display: block;
+
+	color: #191919;
+
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.4;
+
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.profile-menu__header > div:nth-child(2) > span {
+	display: block;
+
+	color: #88847c;
+
+	font-size: 12px;
+	line-height: 1.4;
+
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* CLOSE */
+
+.profile-menu__close {
+	position: absolute;
+	top: 0;
+	right: 0;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 30px;
+	height: 30px;
+
+	padding: 0;
+
+	border: 0;
+	border-radius: 8px;
+
+	background: #f6f3ed;
+	color: #55514a;
+
+	cursor: pointer;
+
+	transition:
+		background 0.2s ease,
+		color 0.2s ease;
+}
+
+.profile-menu__close:hover {
+	background: #ece6d9;
+	color: #111111;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.profile-menu__actions {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+
+	padding: 14px 0;
+	border-bottom: 1px solid #eee9df;
+}
+
+.profile-menu__actions > button {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+
+	width: 100%;
+	min-height: 43px;
+
+	padding: 0 12px;
+
+	border: 0;
+	border-radius: 9px;
+
+	background: transparent;
+	color: #34312d;
+
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+
+	text-align: left;
+	cursor: pointer;
+
+	transition:
+		background 0.2s ease,
+		color 0.2s ease;
+}
+
+.profile-menu__actions > button svg {
+	flex-shrink: 0;
+	color: #ad8730;
+
+	transition: color 0.2s ease;
+}
+
+.profile-menu__actions > button:hover {
+	background: #f8f5ee;
+	color: #111111;
+}
+
+.profile-menu__actions > button:hover svg {
+	color: #8f6c1d;
+}
+
+.profile-menu__actions > button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+/* =========================
+   PASSWORD FORM
+========================= */
+
+.profile-menu__password {
+	display: flex;
+	flex-direction: column;
+	gap: 13px;
+
+	margin-top: 16px;
+	padding: 16px;
+
+	background: #faf8f3;
+	border: 1px solid #eee8dc;
+	border-radius: 12px;
+}
+
+.profile-menu__password label {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+
+	color: #514d46;
+
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.profile-menu__password input {
+	width: 100%;
+	height: 40px;
+
+	padding: 0 11px;
+
+	outline: none;
+
+	border: 1px solid #ddd7cc;
+	border-radius: 8px;
+
+	background: #ffffff;
+	color: #191919;
+
+	font-family: inherit;
+	font-size: 13px;
+
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.profile-menu__password input:hover {
+	border-color: #c9c0b0;
+}
+
+.profile-menu__password input:focus {
+	border-color: #d5ad4e;
+	box-shadow: 0 0 0 3px rgba(213, 173, 78, 0.12);
+}
+
+/* SAVE PASSWORD */
+
+.profile-menu__save {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 100%;
+	min-height: 41px;
+
+	margin-top: 3px;
+	padding: 0 15px;
+
+	border: 0;
+	border-radius: 8px;
+
+	background: #181818;
+	color: #ffffff;
+
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 700;
+
+	cursor: pointer;
+
+	transition:
+		background 0.2s ease,
+		transform 0.2s ease;
+}
+
+.profile-menu__save:hover:not(:disabled) {
+	background: #d6ad4e;
+	color: #111111;
+	transform: translateY(-1px);
+}
+
+.profile-menu__save:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.profile-menu__error,
+.profile-menu__success {
+	margin-top: 14px;
+	padding: 10px 12px;
+
+	border-radius: 8px;
+
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+.profile-menu__error {
+	background: #fff1f1;
+	border: 1px solid #f1caca;
+	color: #b42318;
+}
+
+.profile-menu__success {
+	background: #eef8f0;
+	border: 1px solid #cee8d3;
+	color: #28733a;
+}
+.profile-menu__password-input {
+	position: relative;
+	width: 100%;
+}
+
+.profile-menu__password-input input {
+	width: 100%;
+	padding-right: 42px;
+}
+
+.profile-menu__password-input > button {
+	position: absolute;
+	top: 50%;
+	right: 10px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	width: 28px;
+	height: 28px;
+
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+
+	background: transparent;
+	color: #8b867d;
+
+	cursor: pointer;
+
+	transform: translateY(-50%);
+
+	transition:
+		background 0.2s ease,
+		color 0.2s ease;
+}
+
+.profile-menu__password-input > button:hover {
+	background: #eee9df;
+	color: #111;
+}
+
+.profile-menu__password-input > button:focus-visible {
+	outline: 2px solid #d5ad4e;
+	outline-offset: 1px;
+}
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 575px) {
+	.profile-menu {
+		width: calc(100vw - 24px);
+		max-width: none;
+		padding: 16px;
+		border-radius: 14px;
+	}
+
+	.profile-menu__header {
+		gap: 11px;
+	}
+
+	.profile-menu__avatar,
+	.profile-menu__avatar > img,
+	.profile-menu__avatar > span {
+		width: 50px;
+		height: 50px;
+	}
+
+	.profile-menu__password {
+		padding: 13px;
+	}
+}

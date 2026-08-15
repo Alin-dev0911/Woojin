@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import globalMarketBg from "../../../assets/images/global-market-bg.png";
-import logoGold from "/logo.png";
+import logo from "/logo-2.png";
 import "./GlobalMarket.css";
 
 export default function GlobalMarket() {
@@ -27,7 +27,7 @@ export default function GlobalMarket() {
 				"
 			>
 				<img
-					src={logoGold}
+					src={logo}
 					alt="Woojin Global"
 					className="
 						global-market-logo
@@ -36,7 +36,6 @@ export default function GlobalMarket() {
 						lg:w-[108px]
 					"
 				/>
-
 
 				<h2
 					className="

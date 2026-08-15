@@ -1,55 +1,38 @@
 import Product from "../models/Product.js";
 import Category from "../models/Category.js";
 import ApiError from "../utils/ApiError.js";
-import {
-	deleteCloudinaryImage,
-	uploadImageBuffer,
-	uploadMultipleImageBuffers,
-} from "./uploadService.js";
+import { deleteCloudinaryImage, uploadImageBuffer, uploadMultipleImageBuffers } from "./uploadService.js";
 
-
-export const createProduct = async ({
-	payload,
-	createdBy,
-}) => {
-	const duplicated =
-		await Product.findOne({
-			$or: [
-				{
-					name: payload.name,
-				},
-				{
-					slug: payload.slug,
-				},
-			],
-			isDeleted: false,
-		});
+export const createProduct = async ({ payload, createdBy }) => {
+	const duplicated = await Product.findOne({
+		$or: [
+			{
+				name: payload.name,
+			},
+			{
+				slug: payload.slug,
+			},
+		],
+		isDeleted: false,
+	});
 
 	if (duplicated) {
-		throw new ApiError(
-			409,
-			"Product already exists.",
-		);
+		throw new ApiError(409, "Product already exists.");
 	}
 
-	const category =
-		await Category.findOne({
-			_id: payload.category,
-			isDeleted: false,
-		});
+	const category = await Category.findOne({
+		_id: payload.category,
+		isDeleted: false,
+	});
 
 	if (!category) {
-		throw new ApiError(
-			404,
-			"Category not found.",
-		);
+		throw new ApiError(404, "Category not found.");
 	}
 
-	const product =
-		await Product.create({
-			...payload,
-			createdBy,
-		});
+	const product = await Product.create({
+		...payload,
+		createdBy,
+	});
 
 	return product;
 };
@@ -64,20 +47,14 @@ export const getProductList = async ({
 	sort = "displayOrder",
 }) => {
 	const parsedPage = Math.max(Number(page) || 1, 1);
-	const parsedLimit = Math.min(
-		Math.max(Number(limit) || 10, 1),
-		100,
-	);
+	const parsedLimit = Math.min(Math.max(Number(limit) || 10, 1), 100);
 
 	const query = {
 		isDeleted: false,
 	};
 
 	if (search.trim()) {
-		const searchPattern = new RegExp(
-			search.trim(),
-			"i",
-		);
+		const searchPattern = new RegExp(search.trim(), "i");
 
 		query.$or = [
 			{ name: searchPattern },
@@ -91,10 +68,7 @@ export const getProductList = async ({
 		query.category = category;
 	}
 
-	if (
-		type &&
-		["BEAUTY", "MEDICAL", "TRADE"].includes(type)
-	) {
+	if (type && ["BEAUTY", "MEDICAL", "TRADE"].includes(type)) {
 		query.type = type;
 	}
 
@@ -133,33 +107,19 @@ export const getProductList = async ({
 		},
 	};
 
-	const selectedSort =
-		sortOptions[sort] || sortOptions.displayOrder;
+	const selectedSort = sortOptions[sort] || sortOptions.displayOrder;
 
-	const [products, totalItems] =
-		await Promise.all([
-			Product.find(query)
-				.populate(
-					"category",
-					"name slug type",
-				)
-				.populate(
-					"createdBy",
-					"fullName username",
-				)
-				.populate(
-					"updatedBy",
-					"fullName username",
-				)
-				.sort(selectedSort)
-				.skip(
-					(parsedPage - 1) *
-						parsedLimit,
-				)
-				.limit(parsedLimit),
+	const [products, totalItems] = await Promise.all([
+		Product.find(query)
+			.populate("category", "name slug type")
+			.populate("createdBy", "fullName username")
+			.populate("updatedBy", "fullName username")
+			.sort(selectedSort)
+			.skip((parsedPage - 1) * parsedLimit)
+			.limit(parsedLimit),
 
-			Product.countDocuments(query),
-		]);
+		Product.countDocuments(query),
+	]);
 
 	return {
 		products,
@@ -167,9 +127,7 @@ export const getProductList = async ({
 			page: parsedPage,
 			limit: parsedLimit,
 			totalItems,
-			totalPages: Math.ceil(
-				totalItems / parsedLimit,
-			),
+			totalPages: Math.ceil(totalItems / parsedLimit),
 		},
 	};
 };
@@ -188,11 +146,7 @@ export const getProductById = async (productId) => {
 
 	return product;
 };
-export const updateProduct = async ({
-	productId,
-	payload,
-	updatedBy,
-}) => {
+export const updateProduct = async ({ productId, payload, updatedBy }) => {
 	const product = await Product.findOne({
 		_id: productId,
 		isDeleted: false,
@@ -224,10 +178,7 @@ export const updateProduct = async ({
 		});
 
 		if (duplicatedProduct) {
-			throw new ApiError(
-				409,
-				"Product name or slug already exists.",
-			);
+			throw new ApiError(409, "Product name or slug already exists.");
 		}
 	}
 
@@ -239,50 +190,26 @@ export const updateProduct = async ({
 		});
 
 		if (!category) {
-			throw new ApiError(
-				404,
-				"Category not found or inactive.",
-			);
+			throw new ApiError(404, "Category not found or inactive.");
 		}
 
-		if (
-			payload.type !== undefined &&
-			category.type !== payload.type
-		) {
-			throw new ApiError(
-				400,
-				"Product type must match the category type.",
-			);
+		if (payload.type !== undefined && category.type !== payload.type) {
+			throw new ApiError(400, "Product type must match the category type.");
 		}
 
-		if (
-			payload.type === undefined &&
-			category.type !== product.type
-		) {
-			throw new ApiError(
-				400,
-				"The selected category does not match the current product type.",
-			);
+		if (payload.type === undefined && category.type !== product.type) {
+			throw new ApiError(400, "The selected category does not match the current product type.");
 		}
 	}
 
-	if (
-		payload.type !== undefined &&
-		payload.category === undefined
-	) {
+	if (payload.type !== undefined && payload.category === undefined) {
 		const currentCategory = await Category.findOne({
 			_id: product.category,
 			isDeleted: false,
 		});
 
-		if (
-			!currentCategory ||
-			currentCategory.type !== payload.type
-		) {
-			throw new ApiError(
-				400,
-				"Product type must match the category type.",
-			);
+		if (!currentCategory || currentCategory.type !== payload.type) {
+			throw new ApiError(400, "Product type must match the category type.");
 		}
 	}
 
@@ -308,20 +235,14 @@ export const updateProduct = async ({
 
 	return product;
 };
-export const deleteProduct = async ({
-	productId,
-	deletedBy,
-}) => {
+export const deleteProduct = async ({ productId, deletedBy }) => {
 	const product = await Product.findOne({
 		_id: productId,
 		isDeleted: false,
 	});
 
 	if (!product) {
-		throw new ApiError(
-			404,
-			"Product not found.",
-		);
+		throw new ApiError(404, "Product not found.");
 	}
 
 	product.isDeleted = true;
@@ -329,40 +250,28 @@ export const deleteProduct = async ({
 	product.deletedBy = deletedBy;
 
 	await product.save();
+
+	return product;
 };
-export const removeProductImage = async ({
-	productId,
-	publicId,
-	updatedBy,
-}) => {
+export const removeProductImage = async ({ productId, publicId, updatedBy }) => {
 	const product = await Product.findOne({
 		_id: productId,
 		isDeleted: false,
 	});
 
 	if (!product) {
-		throw new ApiError(
-			404,
-			"Product not found.",
-		);
+		throw new ApiError(404, "Product not found.");
 	}
 
-	const imageExists = product.images.some(
-		(image) => image.publicId === publicId,
-	);
+	const imageExists = product.images.some((image) => image.publicId === publicId);
 
 	if (!imageExists) {
-		throw new ApiError(
-			404,
-			"Product image not found.",
-		);
+		throw new ApiError(404, "Product image not found.");
 	}
 
 	await deleteCloudinaryImage(publicId);
 
-	product.images = product.images.filter(
-		(image) => image.publicId !== publicId,
-	);
+	product.images = product.images.filter((image) => image.publicId !== publicId);
 
 	product.updatedBy = updatedBy;
 
@@ -370,54 +279,37 @@ export const removeProductImage = async ({
 
 	return product;
 };
-export const addProductImages = async ({
-	productId,
-	files,
-	alt = "",
-	updatedBy,
-}) => {
+export const addProductImages = async ({ productId, files, alt = "", updatedBy }) => {
 	const product = await Product.findOne({
 		_id: productId,
 		isDeleted: false,
 	});
 
 	if (!product) {
-		throw new ApiError(
-			404,
-			"Product not found.",
-		);
+		throw new ApiError(404, "Product not found.");
 	}
 
 	if (!files?.length) {
-		throw new ApiError(
-			400,
-			"At least one image is required.",
-		);
+		throw new ApiError(400, "At least one image is required.");
 	}
 
 	const currentImageCount = product.images.length;
 	const newImageCount = files.length;
 
 	if (currentImageCount + newImageCount > 10) {
-		throw new ApiError(
-			400,
-			"A product may contain a maximum of 10 images.",
-		);
+		throw new ApiError(400, "A product may contain a maximum of 10 images.");
 	}
 
-	const uploadedImages =
-		await uploadMultipleImageBuffers({
-			files,
-			folder: "woojin/products",
-		});
+	const uploadedImages = await uploadMultipleImageBuffers({
+		files,
+		folder: "woojin/products",
+	});
 
-	const formattedImages = uploadedImages.map(
-		(image) => ({
-			url: image.url,
-			publicId: image.publicId,
-			alt,
-		}),
-	);
+	const formattedImages = uploadedImages.map((image) => ({
+		url: image.url,
+		publicId: image.publicId,
+		alt,
+	}));
 
 	product.images.push(...formattedImages);
 	product.updatedBy = updatedBy;
@@ -441,29 +333,18 @@ export const addProductImages = async ({
 
 	return product;
 };
-export const updateProductThumbnail = async ({
-	productId,
-	file,
-	alt = "",
-	updatedBy,
-}) => {
+export const updateProductThumbnail = async ({ productId, file, alt = "", updatedBy }) => {
 	const product = await Product.findOne({
 		_id: productId,
 		isDeleted: false,
 	});
 
 	if (!product) {
-		throw new ApiError(
-			404,
-			"Product not found.",
-		);
+		throw new ApiError(404, "Product not found.");
 	}
 
 	if (!file) {
-		throw new ApiError(
-			400,
-			"Thumbnail image is required.",
-		);
+		throw new ApiError(400, "Thumbnail image is required.");
 	}
 
 	const uploadedImage = await uploadImageBuffer({
@@ -487,10 +368,7 @@ export const updateProductThumbnail = async ({
 		try {
 			await deleteCloudinaryImage(oldPublicId);
 		} catch (error) {
-			console.error(
-				"Failed to delete old product thumbnail:",
-				error,
-			);
+			console.error("Failed to delete old product thumbnail:", error);
 		}
 	}
 

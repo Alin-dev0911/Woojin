@@ -8,12 +8,29 @@ export default function NewsHero() {
 
 			<div className="news-hero__overlay" />
 
-			<div className="container news-hero__container">
+			<div
+				className="
+					news-hero__container
+					w-full
+					px-4
+					sm:px-5
+					md:px-6
+					lg:px-8
+				"
+			>
 				<div className="news-hero__content">
 					<span className="news-hero__eyebrow">WOOJIN INSIGHTS</span>
 
-					<h1>
-						News & Global
+					<h1
+						className="
+							text-[36px]
+							sm:text-[42px]
+							md:text-[50px]
+							lg:text-[58px]
+							xl:text-[64px]
+						"
+					>
+						News &amp; Global
 						<br />
 						Market Insights
 					</h1>

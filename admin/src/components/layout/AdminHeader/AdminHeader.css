@@ -111,7 +111,20 @@
 
 	font-size: 10px;
 }
+.admin-header__profile {
+	position: relative;
+}
+.admin-header__profile .profile-menu {
+	position: absolute;
 
+	top: calc(100% + 12px);
+	right: 0;
+
+	z-index: 1000;
+
+	width: 340px;
+	max-width: calc(100vw - 32px);
+}
 @media (max-width: 1024px) {
 	.admin-header {
 		padding: 0 20px;
@@ -123,6 +136,16 @@
 }
 
 @media (max-width: 600px) {
+    .admin-header__profile .profile-menu {
+		position: fixed;
+
+		top: 72px;
+		right: 16px;
+		left: 16px;
+
+		width: auto;
+		max-width: none;
+	}
 	.admin-header {
 		height: 72px;
 		padding: 0 14px;

@@ -1,7 +1,5 @@
 .trade-section{
-
-	padding:100px 0;
-
+    padding-bottom: 110PX;
 	background:#F7F5F0;
 
 }
@@ -230,7 +228,7 @@
 
 	font-size:22px;
 
-	font-weight:500;
+	font-weight:600;
 
 	line-height:1.35;
 
@@ -243,5 +241,16 @@
 .trade-card:hover h3{
 
 	color:#b28b42;
+
+}
+.trade-content p{
+
+    margin:12px 0 0;
+
+    color:#7e7e7e;
+
+    font-size:14px;
+
+    line-height:1.65;
 
 }

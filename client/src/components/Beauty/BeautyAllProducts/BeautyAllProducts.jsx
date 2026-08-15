@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { getPublicProducts } from "../../../api/productApi";
+import { Link } from "react-router-dom";
 
 import "./BeautyAllProducts.css";
 
@@ -192,7 +193,11 @@ export default function BeautyAllProducts() {
 								"
 							>
 								{paginatedProducts.map((product) => (
-									<article key={product.id || product._id} className="beauty-all-card">
+									<Link
+										key={product.id || product._id}
+										to={`/products/${product.slug}`}
+										className="beauty-all-card"
+									>
 										<div className="beauty-all-card__image">
 											<img src={getThumbnail(product)} alt={product.name} loading="lazy" />
 										</div>
@@ -204,7 +209,7 @@ export default function BeautyAllProducts() {
 
 											{product.shortDescription && <p>{product.shortDescription}</p>}
 										</div>
-									</article>
+									</Link>
 								))}
 							</div>
 

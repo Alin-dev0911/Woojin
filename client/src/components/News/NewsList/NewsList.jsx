@@ -11,8 +11,11 @@ const POSTS_PER_PAGE = 9;
 
 export default function NewsList() {
 	const [posts, setPosts] = useState([]);
+
 	const [loading, setLoading] = useState(true);
+
 	const [activeArea, setActiveArea] = useState("ALL");
+
 	const [currentPage, setCurrentPage] = useState(1);
 
 	useEffect(() => {
@@ -60,6 +63,12 @@ export default function NewsList() {
 
 	const totalPages = Math.max(Math.ceil(filteredPosts.length / POSTS_PER_PAGE), 1);
 
+	useEffect(() => {
+		if (currentPage > totalPages) {
+			setCurrentPage(1);
+		}
+	}, [currentPage, totalPages]);
+
 	const paginatedPosts = useMemo(() => {
 		const start = (currentPage - 1) * POSTS_PER_PAGE;
 
@@ -71,16 +80,43 @@ export default function NewsList() {
 		setCurrentPage(1);
 	};
 
+	const handlePageChange = (page) => {
+		setCurrentPage(page);
+
+		window.scrollTo({
+			top: document.querySelector(".news-list")?.offsetTop || 0,
+			behavior: "smooth",
+		});
+	};
+
 	const getThumbnail = (post) => post.thumbnail?.url || "/images/placeholder-news.jpg";
 
 	return (
 		<section className="news-list">
-			<div className="container">
+			<div
+				className="
+					news-list__container
+					w-full
+					px-4
+					sm:px-5
+					md:px-6
+					lg:px-8
+				"
+			>
 				<div className="news-list__top">
-					<div>
+					<div className="news-list__heading">
 						<span>LATEST STORIES</span>
 
-						<h2>Explore Our Latest Updates</h2>
+						<h2
+							className="
+								text-[28px]
+								sm:text-[32px]
+								md:text-[36px]
+								lg:text-[42px]
+							"
+						>
+							Explore Our Latest Updates
+						</h2>
 					</div>
 
 					<div className="news-list__filters">
@@ -112,15 +148,16 @@ export default function NewsList() {
 								news-list__grid
 								grid
 								grid-cols-1
-								gap-6
-								md:grid-cols-2
+								gap-5
+								sm:grid-cols-2
 								lg:grid-cols-3
+								lg:gap-6
 							"
 						>
 							{paginatedPosts.map((post) => (
 								<Link key={post.id || post._id} to={`/news/${post.slug}`} className="news-card">
 									<div className="news-card__image">
-										<img src={getThumbnail(post)} alt={post.title} />
+										<img src={getThumbnail(post)} alt={post.title} loading="lazy" />
 									</div>
 
 									<div className="news-card__content">
@@ -153,6 +190,15 @@ export default function NewsList() {
 
 						{totalPages > 1 && (
 							<div className="news-list__pagination">
+								<button
+									type="button"
+									className="news-list__page-arrow"
+									disabled={currentPage === 1}
+									onClick={() => handlePageChange(currentPage - 1)}
+								>
+									‹
+								</button>
+
 								{Array.from(
 									{
 										length: totalPages,
@@ -167,11 +213,20 @@ export default function NewsList() {
 												? "news-list__page news-list__page--active"
 												: "news-list__page"
 										}
-										onClick={() => setCurrentPage(page)}
+										onClick={() => handlePageChange(page)}
 									>
 										{page}
 									</button>
 								))}
+
+								<button
+									type="button"
+									className="news-list__page-arrow"
+									disabled={currentPage === totalPages}
+									onClick={() => handlePageChange(currentPage + 1)}
+								>
+									›
+								</button>
 							</div>
 						)}
 					</>

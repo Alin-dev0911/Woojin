@@ -8,11 +8,12 @@ import {
 	logout,
 	refreshAccessToken,
 	resetPassword,
+	updateCurrentUserAvatar,
 } from "../controllers/authController.js";
 
 import { authenticate } from "../middlewares/authMiddleware.js";
 import validate from "../middlewares/validateMiddleware.js";
-
+import upload from "../middlewares/uploadMiddleware.js";
 
 import {
 	changePasswordSchema,
@@ -37,7 +38,12 @@ router.get(
 	authenticate,
 	getCurrentUser,
 );
-
+router.patch(
+	"/me/avatar",
+	authenticate,
+	upload.single("avatar"),
+	updateCurrentUserAvatar,
+);
 router.patch(
 	"/change-password",
 	authenticate,

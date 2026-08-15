@@ -1,14 +1,14 @@
 import {
-	LayoutDashboard,
-	Package,
-	Tags,
-	Newspaper,
-	MessageSquare,
-	Users,
-	History,
-	LogOut,
-	X,
-	ChevronDown,
+    LayoutDashboard,
+    Package,
+    Tags,
+    Newspaper,
+    MessageSquare,
+    Users,
+    History,
+    LogOut,
+    X,
+    ChevronDown,
 } from "lucide-react";
 
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { logoutApi } from "../../../api/authApi";
 
 import { clearAuthStorage } from "../../../utils/authStorage";
+import logoGold from "/logo.png";
 
 import "./AdminSidebar.css";
 
@@ -155,9 +156,7 @@ export default function AdminSidebar({ open, onClose }) {
 			<aside className={`admin-sidebar ${open ? "admin-sidebar--open" : ""}`}>
 				<div className="admin-sidebar__brand">
 					<div>
-						<span>WOOJIN</span>
-
-						<strong>ADMIN</strong>
+						<img src={logoGold} alt="Woojin Global" className="footer-logo" />
 					</div>
 
 					<button type="button" className="admin-sidebar__close" onClick={onClose}>

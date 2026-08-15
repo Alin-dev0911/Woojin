@@ -26,7 +26,9 @@
 
 	border-bottom: 1px solid #272727;
 }
-
+.admin-sidebar__brand img {
+    width: 100px;
+}
 .admin-sidebar__brand div {
 	display: flex;
 	align-items: center;

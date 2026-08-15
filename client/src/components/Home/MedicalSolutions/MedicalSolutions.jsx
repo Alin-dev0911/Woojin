@@ -1,57 +1,76 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+
+import { getPublicProducts } from "../../../api/productApi";
+
 import "./MedicalSolutions.css";
+
 import img1 from "../../../assets/images/0I0A2365.jpg";
-const services = [
-	{
-		id: 1,
-		tag: "Hospital Network",
-		category: "Aesthetic Surgery",
-		title: "Access to leading Korean hospitals",
-		image: img1,
-		link: "/services/aesthetic-surgery",
-	},
-	{
-		id: 2,
-		tag: "Professional Support",
-		category: "Legal & Tax Consulting",
-		title: "Corporate, visa and financial support",
-		image: img1,
-		link: "/services/legal-consulting",
-	},
-	{
-		id: 3,
-		tag: "Global Experience",
-		category: "Medical Tour & Training",
-		title: "Guided medical programs and training",
-		image: img1,
-		link: "/services/medical-tour",
-	},
-	{
-		id: 4,
-		tag: "Lifestyle Services",
-		category: "Premium Lifestyle",
-		title: "Personalized lifestyle solutions in Korea",
-		image: img1,
-		link: "/services/lifestyle",
-	},
-];
 
 function MedicalSolutions() {
 	const sliderRef = useRef(null);
+
+	const [services, setServices] = useState([]);
+
+	const [loading, setLoading] = useState(true);
+
 	const [activeIndex, setActiveIndex] = useState(0);
+
+	useEffect(() => {
+		let cancelled = false;
+
+		const fetchMedicalServices = async () => {
+			try {
+				setLoading(true);
+
+				const response = await getPublicProducts({
+					type: "MEDICAL",
+					page: 1,
+					limit: 4,
+				});
+
+				if (!cancelled) {
+					setServices(response.data?.products || []);
+				}
+			} catch (error) {
+				console.error("Failed to load medical services:", error);
+
+				if (!cancelled) {
+					setServices([]);
+				}
+			} finally {
+				if (!cancelled) {
+					setLoading(false);
+				}
+			}
+		};
+
+		void fetchMedicalServices();
+
+		return () => {
+			cancelled = true;
+		};
+	}, []);
+
+	const getThumbnail = (service) => service.thumbnail?.url || service.images?.[0]?.url || img1;
 
 	const handleScroll = () => {
 		const slider = sliderRef.current;
 
-		if (!slider) return;
+		if (!slider) {
+			return;
+		}
 
 		const firstCard = slider.querySelector(".medical-card");
 
-		if (!firstCard) return;
+		if (!firstCard) {
+			return;
+		}
 
 		const cardWidth = firstCard.offsetWidth;
+
 		const gap = 22;
+
 		const index = Math.round(slider.scrollLeft / (cardWidth + gap));
 
 		setActiveIndex(Math.min(index, services.length - 1));
@@ -59,11 +78,15 @@ function MedicalSolutions() {
 
 	const scrollToCard = (index) => {
 		const slider = sliderRef.current;
+
 		const firstCard = slider?.querySelector(".medical-card");
 
-		if (!slider || !firstCard) return;
+		if (!slider || !firstCard) {
+			return;
+		}
 
 		const gap = 22;
+
 		const position = index * (firstCard.offsetWidth + gap);
 
 		slider.scrollTo({
@@ -93,7 +116,7 @@ function MedicalSolutions() {
 						</p>
 
 						<div className="medical-intro-actions">
-							<Link to="/services" className="medical-button medical-button-outline">
+							<Link to="/medical-service" className="medical-button medical-button-outline">
 								Explore Services
 							</Link>
 
@@ -104,47 +127,77 @@ function MedicalSolutions() {
 					</div>
 				</div>
 
-				<div
-					ref={sliderRef}
-					className="
-						medical-services-slider
-						grid grid-cols-1
-						sm:grid-cols-2
-						lg:flex
-					"
-					onScroll={handleScroll}
-				>
-					{services.map((service) => (
-						<Link key={service.id} to={service.link} className="medical-card">
-							<div className="medical-card-image-wrapper">
-								<img src={service.image} alt={service.category} className="medical-card-image" />
+				{loading ? (
+					<div className="medical-solutions-state">Loading medical services...</div>
+				) : services.length === 0 ? (
+					<div className="medical-solutions-state">No medical services available.</div>
+				) : (
+					<>
+						<div
+							ref={sliderRef}
+							className="
+								medical-services-slider
+								grid
+								grid-cols-1
+								sm:grid-cols-2
+								lg:flex
+							"
+							onScroll={handleScroll}
+						>
+							{services.map((service) => (
+								<Link
+									key={service.id || service._id}
+									to={`/products/${service.slug}`}
+									className="medical-card"
+								>
+									<div className="medical-card-image-wrapper">
+										<img
+											src={getThumbnail(service)}
+											alt={service.name}
+											className="medical-card-image"
+											loading="lazy"
+										/>
 
-								<span className="medical-card-tag">{service.tag}</span>
+										<span className="medical-card-tag">{service.category?.name || "Medical"}</span>
 
-								<div className="medical-card-overlay" />
+										<div className="medical-card-overlay" />
+									</div>
+
+									<div className="medical-card-content">
+										<span className="medical-card-category">
+											{service.category?.name || "Medical Service"}
+										</span>
+
+										<h3 className="medical-card-title">{service.name}</h3>
+
+										{service.shortDescription && (
+											<p className="medical-card-description">{service.shortDescription}</p>
+										)}
+
+										<div className="medical-card-link">
+											Learn More
+											<span aria-hidden="true">→</span>
+										</div>
+									</div>
+								</Link>
+							))}
+						</div>
+
+						{services.length > 1 && (
+							<div className="medical-slider-pagination lg:flex hidden">
+								{services.map((service, index) => (
+									<button
+										key={service.id || service._id}
+										type="button"
+										aria-label={`Go to service ${index + 1}`}
+										className={`medical-pagination-dot ${activeIndex === index ? "active" : ""}`}
+										onClick={() => scrollToCard(index)}
+									/>
+								))}
 							</div>
-
-							<div className="medical-card-content">
-								<span className="medical-card-category">{service.category}</span>
-
-								<h3 className="medical-card-title">{service.title}</h3>
-							</div>
-						</Link>
-					))}
-				</div>
-
-				<div className="medical-slider-pagination lg:flex hidden">
-					{services.map((service, index) => (
-						<button
-							key={service.id}
-							type="button"
-							aria-label={`Go to service ${index + 1}`}
-							className={`medical-pagination-dot ${activeIndex === index ? "active" : ""}`}
-							onClick={() => scrollToCard(index)}
-						/>
-					))}
-				</div>
-
+						)}
+					</>
+				)}
 			</div>
 		</section>
 	);

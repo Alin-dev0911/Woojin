@@ -37,11 +37,11 @@ const contactSchema = new mongoose.Schema(
 			maxlength: 100,
 		},
 
-		subject: {
+		service: {
 			type: String,
+			enum: ["BEAUTY", "MEDICAL", "TRADE", "OTHER"],
 			required: true,
-			trim: true,
-			maxlength: 200,
+			index: true,
 		},
 
 		message: {
@@ -55,6 +55,7 @@ const contactSchema = new mongoose.Schema(
 			type: String,
 			enum: ["NEW", "IN_PROGRESS", "DONE"],
 			default: "NEW",
+			index: true,
 		},
 
 		assignedTo: {
@@ -73,6 +74,7 @@ const contactSchema = new mongoose.Schema(
 		isDeleted: {
 			type: Boolean,
 			default: false,
+			index: true,
 		},
 
 		deletedAt: {
@@ -95,16 +97,19 @@ const contactSchema = new mongoose.Schema(
 contactSchema.methods.toSafeObject = function () {
 	return {
 		id: this._id,
+
 		fullName: this.fullName,
 		company: this.company,
 		email: this.email,
 		phone: this.phone,
 		country: this.country,
-		subject: this.subject,
+		service: this.service,
 		message: this.message,
+
 		status: this.status,
 		assignedTo: this.assignedTo,
 		internalNote: this.internalNote,
+
 		createdAt: this.createdAt,
 		updatedAt: this.updatedAt,
 	};

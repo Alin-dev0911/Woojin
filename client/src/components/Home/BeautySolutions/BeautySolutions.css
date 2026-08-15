@@ -13,10 +13,10 @@
 
 .beauty-solutions__header {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 200px minmax(0, 1fr);
   gap: 46px;
   align-items: center;
-  max-width: 1040px;
+  max-width: 1220px;
   margin: 0 auto 54px;
 }
 
@@ -115,7 +115,7 @@
 .beauty-solutions__grid {
   display: grid;
   gap: 28px;
-  max-width: 1040px;
+  max-width: 1220px;
   margin: 0 auto;
 }
 

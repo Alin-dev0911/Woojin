@@ -17,12 +17,39 @@ axiosClient.interceptors.request.use((config) => {
 		config.headers.Authorization = `Bearer ${accessToken}`;
 	}
 
+	if (config.data instanceof FormData) {
+		delete config.headers["Content-Type"];
+	}
+
 	return config;
 });
 
 let isRefreshing = false;
 let refreshQueue = [];
+export const getCurrentUserApi = async () => {
+	const response = await axiosClient.get("/auth/me");
 
+	return response.data;
+};
+
+export const updateAvatarApi = async (file) => {
+	const formData = new FormData();
+
+	formData.append("avatar", file);
+
+	const response = await axiosClient.patch("/auth/me/avatar", formData);
+
+	return response.data;
+};
+
+export const changePasswordApi = async ({ currentPassword, newPassword }) => {
+	const response = await axiosClient.patch("/auth/change-password", {
+		currentPassword,
+		newPassword,
+	});
+
+	return response.data;
+};
 const resolveRefreshQueue = (error, newAccessToken = null) => {
 	refreshQueue.forEach(({ resolve, reject }) => {
 		if (error) {

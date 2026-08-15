@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Navigation, Pagination } from "swiper/modules";
 
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Link } from "react-router-dom";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -157,7 +158,7 @@ export default function BeautyProducts() {
 							>
 								{products.map((product) => (
 									<SwiperSlide key={product.id || product._id} className="beauty-popular__slide">
-										<article className="beauty-popular-card">
+										<Link to={`/products/${product.slug}`} className="beauty-popular-card">
 											<div className="beauty-popular-card__image">
 												<img src={getThumbnail(product)} alt={product.name} loading="lazy" />
 											</div>
@@ -169,7 +170,7 @@ export default function BeautyProducts() {
 
 												{product.shortDescription && <p>{product.shortDescription}</p>}
 											</div>
-										</article>
+										</Link>
 									</SwiperSlide>
 								))}
 							</Swiper>

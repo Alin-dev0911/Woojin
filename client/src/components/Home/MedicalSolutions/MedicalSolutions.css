@@ -1,7 +1,7 @@
 .medical-solutions {
 	position: relative;
 	width: 100%;
-	padding: 96px 24px 88px;
+	padding: 0 24px 88px;
 	background: #f7f5f0;
 	overflow: hidden;
 }
@@ -225,7 +225,30 @@
 .medical-card-content {
 	padding: 18px 16px 20px;
 }
-
+.medical-card-content h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+}
+.medical-card-content p {
+    margin: 6px 0 0;
+    color: #555;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+.medical-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 12px;
+    color: #ad8431;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
 .medical-card-category {
 	display: block;
 	margin-bottom: 7px;

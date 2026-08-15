@@ -1,18 +1,29 @@
 import { useState } from "react";
+
+import { createContactApi } from "../../../api/contactApi.js";
+
 import "./ContactSection.css";
 
-import logoGold from "/logo.png";
+import logo from "/logo-2.png";
 
 const initialForm = {
 	fullName: "",
+	company: "",
 	email: "",
 	phone: "",
+	country: "",
 	service: "",
 	message: "",
 };
 
 export default function ContactSection() {
 	const [formData, setFormData] = useState(initialForm);
+
+	const [loading, setLoading] = useState(false);
+
+	const [error, setError] = useState("");
+
+	const [success, setSuccess] = useState("");
 
 	const handleChange = (event) => {
 		const { name, value } = event.target;
@@ -21,16 +32,52 @@ export default function ContactSection() {
 			...currentData,
 			[name]: value,
 		}));
+
+		if (error) {
+			setError("");
+		}
+
+		if (success) {
+			setSuccess("");
+		}
 	};
 
 	const handleClear = () => {
 		setFormData(initialForm);
+		setError("");
+		setSuccess("");
 	};
 
-	const handleSubmit = (event) => {
+	const handleSubmit = async (event) => {
 		event.preventDefault();
 
-		console.log("Contact form:", formData);
+		try {
+			setLoading(true);
+			setError("");
+			setSuccess("");
+
+			await createContactApi({
+				fullName: formData.fullName.trim(),
+
+				email: formData.email.trim(),
+
+				phone: formData.phone.trim(),
+
+				service: formData.service.trim(),
+
+				message: formData.message.trim(),
+			});
+
+			setSuccess("Your request has been submitted successfully.");
+
+			setFormData(initialForm);
+		} catch (requestError) {
+			console.error("Contact request error:", requestError);
+
+			setError(requestError.response?.data?.message || "Unable to submit your request. Please try again.");
+		} finally {
+			setLoading(false);
+		}
 	};
 
 	return (
@@ -57,7 +104,7 @@ export default function ContactSection() {
 							</p>
 
 							<p>
-								<span>Phone:</span> <a href="tel:+8230921709">010-3029-1709</a>
+								<span>Phone:</span> <a href="tel:+821030291709">010-3029-1709</a>
 							</p>
 
 							<p>
@@ -68,17 +115,17 @@ export default function ContactSection() {
 					</div>
 
 					<div className="contact-logo-wrap">
-						<img src={logoGold} alt="Woojin Global" className="contact-logo" />
+						<img src={logo} alt="Woojin Global" className="contact-logo" />
 					</div>
 				</div>
 
 				<form className="contact-form" onSubmit={handleSubmit}>
 					<div
 						className="
-							contact-form-grid
-							grid grid-cols-1
-							md:grid-cols-2
-						"
+		contact-form-grid
+		grid grid-cols-1
+		md:grid-cols-2
+	"
 					>
 						<div className="contact-field">
 							<label htmlFor="fullName">Full Name</label>
@@ -96,6 +143,23 @@ export default function ContactSection() {
 						</div>
 
 						<div className="contact-field">
+							<label htmlFor="company">
+								Company
+								<span> (Optional)</span>
+							</label>
+
+							<input
+								id="company"
+								name="company"
+								type="text"
+								value={formData.company}
+								onChange={handleChange}
+								placeholder="e.g., ABC Trading Co."
+								autoComplete="organization"
+							/>
+						</div>
+
+						<div className="contact-field">
 							<label htmlFor="email">Email</label>
 
 							<input
@@ -104,14 +168,17 @@ export default function ContactSection() {
 								type="email"
 								value={formData.email}
 								onChange={handleChange}
-								placeholder="e.g., name@email.com"
+								placeholder="e.g., name@company.com"
 								autoComplete="email"
 								required
 							/>
 						</div>
 
 						<div className="contact-field">
-							<label htmlFor="phone">Phone</label>
+							<label htmlFor="phone">
+								Phone
+								<span> (Optional)</span>
+							</label>
 
 							<input
 								id="phone"
@@ -119,22 +186,48 @@ export default function ContactSection() {
 								type="tel"
 								value={formData.phone}
 								onChange={handleChange}
-								placeholder="e.g., 010-3029-1709"
+								placeholder="e.g., +82 10-3029-1709"
 								autoComplete="tel"
 							/>
 						</div>
 
 						<div className="contact-field">
-							<label htmlFor="service">Services requiring</label>
+							<label htmlFor="country">
+								Country
+								<span> (Optional)</span>
+							</label>
 
 							<input
+								id="country"
+								name="country"
+								type="text"
+								value={formData.country}
+								onChange={handleChange}
+								placeholder="e.g., South Korea"
+								autoComplete="country-name"
+							/>
+						</div>
+
+						<div className="contact-field">
+							<label htmlFor="service">Services Requiring</label>
+
+							<select
 								id="service"
 								name="service"
-								type="text"
 								value={formData.service}
 								onChange={handleChange}
-								placeholder="e.g., Beauty"
-							/>
+								required
+							>
+								<option value="">Select a service</option>
+
+								<option value="BEAUTY">Beauty</option>
+
+								<option value="MEDICAL">Medical & Service</option>
+
+								<option value="TRADE">Trade</option>
+
+								<option value="OTHER">Other</option>
+							</select>
 						</div>
 					</div>
 
@@ -152,13 +245,22 @@ export default function ContactSection() {
 						/>
 					</div>
 
+					{error && <div className="contact-form-message contact-form-message--error">{error}</div>}
+
+					{success && <div className="contact-form-message contact-form-message--success">{success}</div>}
+
 					<div className="contact-actions">
-						<button type="button" className="contact-button contact-button-clear" onClick={handleClear}>
+						<button
+							type="button"
+							className="contact-button contact-button-clear"
+							onClick={handleClear}
+							disabled={loading}
+						>
 							Clear
 						</button>
 
-						<button type="submit" className="contact-button contact-button-submit">
-							Submit Request
+						<button type="submit" className="contact-button contact-button-submit" disabled={loading}>
+							{loading ? "Submitting..." : "Submit Request"}
 						</button>
 					</div>
 				</form>

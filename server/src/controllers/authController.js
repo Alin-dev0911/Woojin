@@ -2,7 +2,8 @@ import RefreshToken from "../models/RefreshToken.js";
 import User from "../models/User.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiResponse from "../utils/ApiResponse.js";
-
+import { deleteCloudinaryImage, uploadImageBuffer } from "../services/uploadService.js";
+import ApiError from "../utils/ApiError.js";
 import { changePassword } from "../services/authService.js";
 import {
 	generateAccessToken,
@@ -265,7 +266,48 @@ export const refreshAccessToken = async (req, res) => {
 		});
 	}
 };
+export const updateCurrentUserAvatar = asyncHandler(async (req, res) => {
+	const user = await User.findOne({
+		_id: req.user.userId,
+		isDeleted: false,
+	});
 
+	if (!user) {
+		throw new ApiError(404, "User not found.");
+	}
+
+	if (!req.file) {
+		throw new ApiError(400, "Avatar image is required.");
+	}
+
+	const uploadedImage = await uploadImageBuffer({
+		buffer: req.file.buffer,
+		folder: "woojin/users/avatars",
+	});
+
+	const oldPublicId = user.avatar?.publicId;
+
+	user.avatar = {
+		url: uploadedImage.url,
+		publicId: uploadedImage.publicId,
+	};
+
+	await user.save();
+
+	if (oldPublicId) {
+		try {
+			await deleteCloudinaryImage(oldPublicId);
+		} catch (error) {
+			console.error("Failed to delete old avatar:", error);
+		}
+	}
+
+	return res.status(200).json(
+		new ApiResponse(true, "Avatar updated successfully.", {
+			user: user.toSafeObject(),
+		}),
+	);
+});
 export const logout = async (req, res) => {
 	try {
 		const cookieName = getRefreshTokenCookieName();

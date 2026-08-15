@@ -11,3 +11,8 @@ export const getPublicProducts = async (params = {}) => {
 
 	return response.data;
 };
+export const getPublicProductDetail = async (slug) => {
+	const response = await api.get(`/products/public/${slug}`);
+
+	return response.data;
+};

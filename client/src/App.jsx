@@ -8,6 +8,8 @@ import Medical from "./pages/Medical/Medical";
 import Trade from "./pages/Trade/Trade";
 import Contact from "./pages/Contact/Contact";
 import News from "./pages/News/News";
+import NewsDetail from "./pages/NewsDetail/NewsDetail";
+import ProductDetail from "./pages/ProductDetail/ProductDetail";
 
 export default function App() {
 	return (
@@ -19,8 +21,9 @@ export default function App() {
 				<Route path="/medical-service" element={<Medical />} />
 				<Route path="/trade" element={<Trade />} />
 				<Route path="/contact" element={<Contact />} />
-				<Route path="/beauty" element={<Beauty />} />
 				<Route path="/news" element={<News />} />
+				<Route path="/news/:slug" element={<NewsDetail />} />
+				<Route path="/products/:slug" element={<ProductDetail />} />
 			</Route>
 		</Routes>
 	);
