@@ -12,9 +12,9 @@ import "swiper/css/pagination";
 
 import { getPublicProducts } from "../../../api/productApi";
 
-import "./medicalProducts.css";
+import "./MedicalProducts.css";
 
-export default function medicalProducts() {
+export default function MedicalProducts() {
 	const [products, setProducts] = useState([]);
 
 	const [loading, setLoading] = useState(true);

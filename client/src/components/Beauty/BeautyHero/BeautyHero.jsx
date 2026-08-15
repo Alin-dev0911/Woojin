@@ -3,10 +3,10 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Link } from "react-router-dom";
-import img1 from "../../../assets/images/beauty/beauty-hero-1.jpg";
-import img2 from "../../../assets/images/beauty/beauty-hero-2.jpg";
-import img3 from "../../../assets/images/beauty/beauty-hero-3.jpg";
-import img4 from "../../../assets/images/beauty/beauty-hero-4.jpg";
+import img1 from "../../../assets/images/Beauty/beauty-hero-1.jpg";
+import img2 from "../../../assets/images/Beauty/beauty-hero-2.jpg";
+import img3 from "../../../assets/images/Beauty/beauty-hero-3.jpg";
+import img4 from "../../../assets/images/Beauty/beauty-hero-4.jpg";
 
 import "./BeautyHero.css";
 
