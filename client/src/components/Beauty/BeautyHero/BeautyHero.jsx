@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import img1 from "../../../assets/images/Beauty/beauty-hero-1.jpg";
 import img2 from "../../../assets/images/Beauty/beauty-hero-2.jpg";
-import img3 from "../../../assets/images/Beauty/beauty-hero-3.jpg";
+import img3 from "../../../assets/images/Beauty/beauty-hero-3.JPG";
 import img4 from "../../../assets/images/Beauty/beauty-hero-4.jpg";
 
 import "./BeautyHero.css";
